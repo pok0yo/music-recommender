@@ -82,7 +82,7 @@ test('a late mode response cannot replace a newer mode and unavailable modes rec
   await mode.selectOption('discover');
   await started;
   await mode.selectOption('balanced');
-  await expect(page.getByRole('alert')).toContainText('Switch to Most Similar');
+  await expect(page.getByRole('region',{name:'Player display'}).getByRole('alert')).toContainText('Switch to Most Similar');
   finishSlow();
   await page.getByRole('button',{name:'Switch to Most Similar'}).click();
   await expect(page.locator('.rack-readout h2')).toHaveText(candidate.title);
