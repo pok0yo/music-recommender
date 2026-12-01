@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "phase3_commit": "19fc69abc722ac1ea6e66f390f4b1d0eb07f6e5c",
+  "pins": {
+    "deploy/release.json": "717c46a35401258d559dfff604318dad409fdf99157d2ad20a7f3f1850d842bf",
+    "benchmarks/recommendation_baseline/baseline.json": "fa3964f1a243a94cf86886e9a9d2075a5d3f15c9bbbed91ae56267a9251ad82a",
+    "benchmarks/recommendation_phase2/results.json": "eea4dd2bc0e1dd61318f6831514e94460a21aeea3835eff453fe55026d1553b2",
+    "benchmarks/recommendation_phase3/profile.json": "7e8f3468a0f647092c40794265896ce1c6cfdf3bc016522e4b1926f90a8e35a4",
+    "docs/evidence/stage-6-decision-v2.json": "db823e90e1bf34003ffccd499394194e602aff82598e12ad44a3c1c55da60bdf"
+  },
+  "catalog_content_sha256": "0d44b0620107fe42678732b45397b8514be01ca0f9ed3829f468ca68afdf2b0b",
+  "stage7_model_manifest_sha256": "ac341968aef80dc9f5eb9459eea5e5ba119e9112c9b2dc38026dda00bc92f122",
+  "training_database_sha256": "a46b8dbb26ceb7c76806c232e4602fec954fa9fb47f5cbeb804055967939139b",
+  "validation_query_sha256": "c9fb95863a3a0226f21035c69ffb0f27f60f84a33ba7bbccc513d5a593e000bd",
+  "sample_manifest_sha256": "6e9bedf2a890249b726a38ee60d53d9be9dc7805704097ff7d8011cdc3e8452d",
+  "sample_manifest_serialization": "JSON UTF-8, sorted object keys, compact separators, preserved list order",
+  "candidate_export_sha256": "53727529f9a68d739d7e7f793a156553c4fcdc0f92da1c661aa0e3a400b979d4",
+  "depths": [40, 100],
+  "weights": [1.0, 0.95, 0.9, 0.8, 0.65, 0.45, 0.25],
+  "ablations": ["uncapped", "cap_primary_3", "strict_exclusion", "artist_overlap_penalty"],
+  "artist_overlap_floor": 0.35,
+  "min_pair_overlap": 3,
+  "max_k": 10,
+  "expected": {
+    "catalog_seeds": 5474,
+    "sample_seeds": 240,
+    "validation_queries": 910,
+    "validation_distinct_seeds": 625,
+    "full_eligible_target_pairs": 81940,
+    "v3_target_pairs": 16956
+  },
+  "bootstrap": {"seed": 20261019, "replicates": 1000, "percentiles": [2.5, 97.5], "unit": "listener query"},
+  "policies": {
+    "relevance": "Frozen Stage 7 seed score, divided by the strongest eligible row in each fixed pool. Preserve the score itself and global rank for diagnostics.",
+    "redundancy": "Binary train-listener cosine on candidate rows only. Remove diagonal and pairs with fewer than three shared listeners. Missing or weak edges contribute zero observed redundancy, not evidence of dissimilarity.",
+    "objective": "Greedily maximize weight * relevance minus (1 - weight) * maximum redundancy to selected rows. First choice maximizes relevance. Break exact objective ties by ascending model MBID.",
+    "artist": "Optional independent artist ablation raises the redundancy floor to 0.35 for any known credit intersection. Cap-three and strict exclusion are separate fixed-pool filters using Phase 2 artist and canonical identity semantics.",
+    "evaluation": "Validation only. Score compact display ranks at ten with fixed full model-eligible target sets from the frozen query rows. Precision uses requested slots. Cross-artist relevance uses returned known cross-artist slots and requested slots separately."
+  },
+  "gates": {
+    "cross_artist_gain_pp": 10,
+    "primary_artist_diversity_gain_pp": 5,
+    "max_relative_ndcg_loss": 0.05,
+    "min_cross_artist_candidates": 5,
+    "sample_min_fraction": 0.90,
+    "max_short_rate_increase_pp": 5,
+    "prepared_selector_p95_ms": 2,
+    "candidate_bytes": 20000000,
+    "expansion_dominance": "Mean NDCG, cross-artist share and primary-artist diversity must each at least match uncapped V3 depth 100. At least one must strictly improve. Short-list rate may rise by at most five points."
+  }
+}
