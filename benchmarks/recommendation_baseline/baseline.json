@@ -1,0 +1,4134 @@
+{
+  "schema_version": 1,
+  "configuration": {
+    "sample_size": 240,
+    "random_seed": 20261201,
+    "k": [
+      5,
+      10,
+      20
+    ],
+    "depths": [
+      50,
+      100,
+      200,
+      500
+    ],
+    "artifact": "artifacts\\stage-7-cf-v1",
+    "catalog": "data\\processed\\catalog-gap-repair-v3",
+    "held_out_evaluation": true
+  },
+  "source_commit": "1bf547bc641b97537708d84a34b4a4a225dbf581",
+  "benchmark_source_sha256": "bd387f36f9f9d4789f555b0782b38ad8d541b013270bd910535b2a08cb72ac4c",
+  "artifact": {
+    "manifest_sha256": "ac341968aef80dc9f5eb9459eea5e5ba119e9112c9b2dc38026dda00bc92f122",
+    "candidate_items": 565147,
+    "complete": true,
+    "expanded_array_bytes": 113029400,
+    "files": {
+      "ids.npy": "87732d20d4ec796a657df1b2560438feed57c9f1db04ce7ef82d3ca7172a9737",
+      "neighbors.npy": "7d2f2ce93b725f362bcc6a16db1d1485591b3d392233ca4160a1046865e134d9",
+      "scores.npy": "5ba4097e6147701c5ea7b63101f99ffe8bbf11e813edac880aa7b834c0f09508",
+      "shared.npy": "a2c47e46ca2756d33a88c216838868807a90c7e4b1bc057abfb285e572b6729f",
+      "support.npy": "3b4bdefa6b5eaae88427230a586b75e22b74674b205f0e72049bcc1a1b0e57e6"
+    },
+    "k": 10,
+    "lambda": 50,
+    "lineage": {
+      "code_sha256": {
+        "ml/evaluate.py": "5d82af78a7264d31f97503723191a327b53406cb1cbe20e95af8759543e48363",
+        "ml/recommend.py": "1ce9f62c2d7f676e8599cca6be723c769f6b3ff315b457224ba82d8ec495b9af",
+        "ml/requirements-audit.txt": "c62c677e9e1498bf07c495540db8461e55e2f4e72577b3252bebd1a6d8ec76f7",
+        "ml/requirements-model.txt": "740b49ba516ae42f0addebdb0a5fd2d6e6a9ba9a2652cca64cef5ce91e61ce3d",
+        "ml/run_stage7.py": "fdaa19a5731a5a0f2e1cb4ecbca008736c964bbe75919e4b34c3e2a221a10734",
+        "ml/serving_artifact.py": "53f621fae818a02304d714d20114958b01f3baa6e9a5640614cc65c1e891f098"
+      },
+      "protocol_sha256": "4f5899ab8c8232e84ff6d89358a7f8eaf7e71720bc0ac1bfa64c6e9ca27bc401",
+      "selection_sha256": "4077515435a3adda5bb584cc04846ef2a04ddc9de1ebcea36b8ffbe15a4dfc3c",
+      "stage_6_decision_sha256": "db823e90e1bf34003ffccd499394194e602aff82598e12ad44a3c1c55da60bdf",
+      "test_report_sha256": "bbdd6c047309f385b776a9128e04a85edefa8ead2447a1c6b45235b13658e55f",
+      "training_interval": [
+        "2026-02-01",
+        "2026-08-01"
+      ]
+    },
+    "min_edge_listeners": 3,
+    "min_item_listeners": 5,
+    "model_id": "item-cf-cohort-v2-lambda-50",
+    "peak_process_memory_bytes": 641093632,
+    "schema_version": 1,
+    "score": "c/sqrt(n_i*n_j) * c/(c+lambda)",
+    "seconds": 478.469,
+    "serialized_array_bytes": 113030040
+  },
+  "catalog": {
+    "catalog_version": "catalog-v3-0d44b0620107fe42678732b45397b8514be01ca0f9ed3829f468ca68afdf2b0b",
+    "content_sha256": "0d44b0620107fe42678732b45397b8514be01ca0f9ed3829f468ca68afdf2b0b",
+    "recording_count": 5474,
+    "model_manifest_sha256": "ac341968aef80dc9f5eb9459eea5e5ba119e9112c9b2dc38026dda00bc92f122",
+    "data_mode": "real"
+  },
+  "dataset": {
+    "version": "cohort-v2",
+    "training_index_sha256": "a46b8dbb26ceb7c76806c232e4602fec954fa9fb47f5cbeb804055967939139b",
+    "test_queries_sha256": "ea5a345d11023c1af7d3882aa94c5b967ae35f51a13e56ce10251432af47ce6a",
+    "binary_pairs": 15380182,
+    "eligible_recordings": 565147,
+    "events": 59207212,
+    "item_listener_distribution": {
+      "count": 3550552,
+      "max": 1911,
+      "min": 1,
+      "p50": 1,
+      "p95": 14,
+      "p99": 51
+    },
+    "listener_event_distribution": {
+      "count": 16726,
+      "max": 460165,
+      "min": 1,
+      "p50": 823,
+      "p95": 11607,
+      "p99": 40463
+    },
+    "listener_unique_item_distribution": {
+      "count": 16726,
+      "max": 40576,
+      "min": 1,
+      "p50": 380,
+      "p95": 3491,
+      "p99": 6797
+    },
+    "listeners": 16726,
+    "recordings": 3550552,
+    "top_one_percent_listener_event_share": 0.31588672001647367,
+    "training_binary_density": 0.0002589843401740276,
+    "eligible_binary_pairs": 10847115,
+    "eligible_binary_density": 0.0011475212206663867,
+    "serving_recordings": 5474,
+    "serving_eligible_fraction": 0.009685975507257404,
+    "serving_primary_artists": 701,
+    "serving_credit_artists": 1091,
+    "serving_distinct_canonical_recordings": 5474,
+    "serving_missing_credit_tracks": 0,
+    "serving_multi_credit_tracks": 724,
+    "serving_tracks_per_primary_artist": {
+      "min": 1.0,
+      "median": 2.0,
+      "p95": 38.0,
+      "max": 88.0
+    },
+    "serving_support_by_primary_artist": {
+      "min": 5.0,
+      "median": 327.0,
+      "p95": 6286.0,
+      "max": 22376.0
+    },
+    "training_support": {
+      "min": 5.0,
+      "median": 9.0,
+      "p95": 60.0,
+      "max": 1911.0
+    },
+    "serving_support": {
+      "min": 5.0,
+      "median": 75.5,
+      "p95": 599.0499999999984,
+      "max": 1911.0
+    }
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "python": "3.12.14",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "timing": {
+    "cold_artifact_load_and_validation_ms": 9847.108,
+    "model_reconstruction_ms": 98780.4809,
+    "artifact_lookup": {
+      "n": 5474,
+      "median_ms": 0.0323,
+      "p95_ms": 0.049304999999999835,
+      "max_ms": 3.7156
+    },
+    "snapshot_filter_only": {
+      "n": 5474,
+      "median_ms": 0.0049,
+      "p95_ms": 0.009,
+      "max_ms": 0.3103
+    },
+    "diagnostic_retrieval": {
+      "n": 241,
+      "median_ms": 12.4592,
+      "p95_ms": 55.5285,
+      "max_ms": 112.9754
+    },
+    "peak_process_memory_bytes": 494796800
+  },
+  "serving_census": {
+    "5": {
+      "model": {
+        "seeds": 5474,
+        "slots": 27364,
+        "same": 21016,
+        "cross": 2968,
+        "unknown": 3380,
+        "same_artist_rate": 0.7680163718754568,
+        "cross_artist_rate": 0.10846367490133021,
+        "same_artist_rate_known": 0.8762508338892595,
+        "cross_artist_rate_known": 0.1237491661107405,
+        "primary_artist_diversity": 0.320130086724483,
+        "empty": 0,
+        "short": 2,
+        "majority_same_artist_lists": 4311,
+        "all_same_artist_lists": 3175,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 7254,
+        "unique_primary_artists": 590,
+        "serving_catalog_coverage": 0.907928388746803
+      },
+      "served": {
+        "seeds": 5474,
+        "slots": 23984,
+        "same": 21016,
+        "cross": 2968,
+        "unknown": 0,
+        "same_artist_rate": 0.8762508338892595,
+        "cross_artist_rate": 0.1237491661107405,
+        "same_artist_rate_known": 0.8762508338892595,
+        "cross_artist_rate_known": 0.1237491661107405,
+        "primary_artist_diversity": 0.320130086724483,
+        "empty": 95,
+        "short": 1528,
+        "majority_same_artist_lists": 4657,
+        "all_same_artist_lists": 4204,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 4970,
+        "unique_primary_artists": 590,
+        "serving_catalog_coverage": 0.907928388746803
+      }
+    },
+    "10": {
+      "model": {
+        "seeds": 5474,
+        "slots": 54719,
+        "same": 38775,
+        "cross": 7948,
+        "unknown": 7996,
+        "same_artist_rate": 0.7086204060746725,
+        "cross_artist_rate": 0.1452511924560025,
+        "same_artist_rate_known": 0.8298910600774779,
+        "cross_artist_rate_known": 0.1701089399225221,
+        "primary_artist_diversity": 0.24341330822079063,
+        "empty": 0,
+        "short": 3,
+        "majority_same_artist_lists": 3864,
+        "all_same_artist_lists": 2277,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 9572,
+        "unique_primary_artists": 693,
+        "serving_catalog_coverage": 0.9870295944464742
+      },
+      "served": {
+        "seeds": 5474,
+        "slots": 46723,
+        "same": 38775,
+        "cross": 7948,
+        "unknown": 0,
+        "same_artist_rate": 0.8298910600774779,
+        "cross_artist_rate": 0.1701089399225221,
+        "same_artist_rate_known": 0.8298910600774779,
+        "cross_artist_rate_known": 0.1701089399225221,
+        "primary_artist_diversity": 0.24341330822079063,
+        "empty": 17,
+        "short": 2142,
+        "majority_same_artist_lists": 4428,
+        "all_same_artist_lists": 3591,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 5403,
+        "unique_primary_artists": 693,
+        "serving_catalog_coverage": 0.9870295944464742
+      }
+    },
+    "20": {
+      "unavailable": "Artifact and API only support up to 10."
+    }
+  },
+  "sample_manifest": [
+    {
+      "recording_id": "45389aa6-7cbe-4a5f-8da1-7635eec0964a",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 328,
+      "primary_artist_serving_tracks": 64
+    },
+    {
+      "recording_id": "646b40c2-1a40-4d36-88a6-6c137d8a719f",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 201,
+      "primary_artist_serving_tracks": 79
+    },
+    {
+      "recording_id": "b3370dd3-2150-44d3-af7d-80c90cb39d52",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 259,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "63180294-3515-45e8-b418-72d04597ca35",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 724,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "11294597-b4ac-4717-8e95-f99d665c1ece",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 477,
+      "primary_artist_serving_tracks": 13
+    },
+    {
+      "recording_id": "8dee0224-bcf9-4023-a805-9562bafd3450",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 1178,
+      "primary_artist_serving_tracks": 24
+    },
+    {
+      "recording_id": "52f24ef0-1e6b-4e29-9038-5bbee4a1a797",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 13,
+      "primary_artist_serving_tracks": 45
+    },
+    {
+      "recording_id": "34eef6dc-3dd3-48f6-9777-263db20b19cc",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 13,
+      "primary_artist_serving_tracks": 45
+    },
+    {
+      "recording_id": "006919f1-0bf2-4914-bdaf-0f3c0e7979ee",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 11,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "bac55b18-c7c4-4f51-8382-49a60cfff8a9",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 16,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "5a8a7042-77e4-4bc3-87b7-479096e4fd8c",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 11,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "bd62f1ce-85ed-4d65-8ce3-b4731736d984",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 9,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "d95c9365-d85a-440e-aa28-4dc7e15b1958",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 30,
+      "primary_artist_serving_tracks": 66
+    },
+    {
+      "recording_id": "029055b9-4ffe-4cbc-8f9f-7be5696b91f9",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 51,
+      "primary_artist_serving_tracks": 35
+    },
+    {
+      "recording_id": "35d03a98-805b-4752-8a44-1762e46ba5d1",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 48,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "0167bbd8-449f-4876-a0e7-b6a8c80d2d63",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 33,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "7bc272b4-7185-48ec-9c57-503ce5d236e6",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 20,
+      "primary_artist_serving_tracks": 22
+    },
+    {
+      "recording_id": "f6df606e-c6d4-4221-a33d-b41b58b695d5",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 38,
+      "primary_artist_serving_tracks": 30
+    },
+    {
+      "recording_id": "81aa9d02-af86-47cd-8969-95e4750e0e88",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 188,
+      "primary_artist_serving_tracks": 67
+    },
+    {
+      "recording_id": "0eb9cab9-0e38-43d3-aeb6-68384e209a0c",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 221,
+      "primary_artist_serving_tracks": 64
+    },
+    {
+      "recording_id": "4da804f6-98dc-456b-8fb3-5ffd971b18ec",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 233,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "fa04a1ca-6a22-42f1-9b5a-e0c8a339f2f0",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 325,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "9d545e09-2179-40f3-b9c8-0373e357de64",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 127,
+      "primary_artist_serving_tracks": 22
+    },
+    {
+      "recording_id": "d7257de6-97ff-4ff2-8b47-ddb089dffd1d",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 131,
+      "primary_artist_serving_tracks": 10
+    },
+    {
+      "recording_id": "42cd7ca9-ee58-42cb-aa53-570afd2a83fb",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 6,
+      "primary_artist_serving_tracks": 88
+    },
+    {
+      "recording_id": "af6d2cae-3536-42a6-bdf1-f9ef475becdd",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 10,
+      "primary_artist_serving_tracks": 33
+    },
+    {
+      "recording_id": "e7b23a5e-33aa-4f72-b845-a0f4b858efe8",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 18,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "6d588ec8-d17d-45f4-95fc-d7a3e8484465",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 6,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "e31e77d6-6bcb-45aa-9c33-1a141ac64714",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 5,
+      "primary_artist_serving_tracks": 6
+    },
+    {
+      "recording_id": "41aa13f6-56bd-49bb-853b-ef43386bde4c",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 10,
+      "primary_artist_serving_tracks": 27
+    },
+    {
+      "recording_id": "98b66902-63de-49d3-85a1-97cf88bcaaba",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 39,
+      "primary_artist_serving_tracks": 46
+    },
+    {
+      "recording_id": "9a0ce708-1f21-451f-ac6a-28b134278184",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 28,
+      "primary_artist_serving_tracks": 77
+    },
+    {
+      "recording_id": "59f2010c-1a50-4d2a-ab1a-b8610466e631",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 24,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "bed9c4dc-bacb-4f1b-be1a-767eb471041a",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 38,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "9eda95d5-b6d3-4130-98eb-485b5a70deeb",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 25,
+      "primary_artist_serving_tracks": 6
+    },
+    {
+      "recording_id": "25eaae81-b0b6-487f-aa2f-37ae185e6e97",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 93,
+      "primary_artist_serving_tracks": 23
+    },
+    {
+      "recording_id": "47e03598-1d37-4c29-8b0c-669d45253cb3",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 393,
+      "primary_artist_serving_tracks": 37
+    },
+    {
+      "recording_id": "914f6a27-fce4-4a75-9267-049b51a1b086",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 246,
+      "primary_artist_serving_tracks": 59
+    },
+    {
+      "recording_id": "9e955a13-f0d3-47e7-b601-4dca9fce42ca",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 260,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "6f117449-b642-42f9-8dfe-89bd2e57b682",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 328,
+      "primary_artist_serving_tracks": 4
+    },
+    {
+      "recording_id": "d1253e07-ecc6-4136-9fda-a9a089d5cb59",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 393,
+      "primary_artist_serving_tracks": 29
+    },
+    {
+      "recording_id": "614ca6bf-d21d-4667-a79d-bbcc064f66c2",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 117,
+      "primary_artist_serving_tracks": 7
+    },
+    {
+      "recording_id": "41a84019-e90a-4841-bb8b-e57bb4ce8f17",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 7,
+      "primary_artist_serving_tracks": 86
+    },
+    {
+      "recording_id": "206f4f2d-ee8f-44d1-b702-e65275599391",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 14,
+      "primary_artist_serving_tracks": 45
+    },
+    {
+      "recording_id": "f03c5432-35ca-4969-a753-353fef1da273",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 17,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "1eb3f156-0d50-495f-8d3f-c84962ac63fe",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 12,
+      "primary_artist_serving_tracks": 3
+    },
+    {
+      "recording_id": "53641aeb-0f34-4312-9365-ddbad1fa4c2d",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 18,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "394beb6c-74c8-4cd5-9f45-a86919fd5375",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 13,
+      "primary_artist_serving_tracks": 23
+    },
+    {
+      "recording_id": "7b1e759e-41f2-43be-a2d7-14e5f5e81b78",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 54,
+      "primary_artist_serving_tracks": 74
+    },
+    {
+      "recording_id": "dbcc7a89-4286-4660-a7f5-229fb7c67353",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 52,
+      "primary_artist_serving_tracks": 41
+    },
+    {
+      "recording_id": "d53d6bbe-a6b3-44d1-860a-a073441eef1d",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 26,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "0e08eb7d-1c59-4a26-b54b-2e363ab04742",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 96,
+      "primary_artist_serving_tracks": 3
+    },
+    {
+      "recording_id": "d6d14048-69fc-49d9-b95c-524e0bb7e40b",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 63,
+      "primary_artist_serving_tracks": 6
+    },
+    {
+      "recording_id": "8a99f38a-fd00-48c8-8ef9-c790973f33a1",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 48,
+      "primary_artist_serving_tracks": 10
+    },
+    {
+      "recording_id": "77971334-42bd-4151-8a91-7f78ee840dce",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 394,
+      "primary_artist_serving_tracks": 67
+    },
+    {
+      "recording_id": "f6191987-586d-4356-8f78-b5937ac3da83",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 246,
+      "primary_artist_serving_tracks": 56
+    },
+    {
+      "recording_id": "ff554e54-309b-40db-b564-0837b78d8516",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 336,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "9656e1b2-87c1-4208-8a33-fa814961fc9e",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 588,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "68f95342-1d0b-4ba3-8913-b3099b195767",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 260,
+      "primary_artist_serving_tracks": 16
+    },
+    {
+      "recording_id": "08d71655-3cb4-4db2-bfd0-806c266be64b",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 458,
+      "primary_artist_serving_tracks": 25
+    },
+    {
+      "recording_id": "d094978f-2d2c-4d39-9eb3-48d5daa4edce",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 8,
+      "primary_artist_serving_tracks": 31
+    },
+    {
+      "recording_id": "b90535f6-a20b-4925-af5e-0d5dd8e472f2",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 6,
+      "primary_artist_serving_tracks": 59
+    },
+    {
+      "recording_id": "43d98934-4e6e-425a-a0ae-917601034c1e",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 17,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "6f64acc2-c55e-437d-8ca6-bbc50f242325",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 10,
+      "primary_artist_serving_tracks": 4
+    },
+    {
+      "recording_id": "9c6ac325-3c39-4474-b126-1acab7c8c2db",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 7,
+      "primary_artist_serving_tracks": 18
+    },
+    {
+      "recording_id": "4ccc2dd3-b4a0-41ef-be46-4ec9e4122102",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 17,
+      "primary_artist_serving_tracks": 18
+    },
+    {
+      "recording_id": "764cdd9d-b32d-4dfb-9624-c91fccc04888",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 75,
+      "primary_artist_serving_tracks": 66
+    },
+    {
+      "recording_id": "3f6cae44-e333-4ce3-a132-d73c8b734b42",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 34,
+      "primary_artist_serving_tracks": 50
+    },
+    {
+      "recording_id": "8873dfe1-047b-42c7-b597-3d4eb1ce00d8",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 33,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "be65c812-25ca-4b79-a91a-99e6724ec762",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 25,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "a4687d2e-a7ea-43a4-b684-f437a289a914",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 28,
+      "primary_artist_serving_tracks": 21
+    },
+    {
+      "recording_id": "a0a576ff-ca15-4bc3-b058-8f976a94a1b6",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 28,
+      "primary_artist_serving_tracks": 8
+    },
+    {
+      "recording_id": "5a2a4b4e-13c4-4122-a626-064531047ac4",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 134,
+      "primary_artist_serving_tracks": 59
+    },
+    {
+      "recording_id": "e413fa7c-a894-4b62-9fbe-05352ecdd8a0",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 215,
+      "primary_artist_serving_tracks": 59
+    },
+    {
+      "recording_id": "0cde34b0-4622-47e5-9f95-b6adabf4e925",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 509,
+      "primary_artist_serving_tracks": 4
+    },
+    {
+      "recording_id": "54bc8ef9-0dcb-4bea-82fe-9eb180fffec2",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 358,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "2d823fdd-5fa6-403a-812f-20cb6aae1386",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 209,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "4e0e2ac4-1f5a-48a2-ba7e-6ee24f83a844",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 730,
+      "primary_artist_serving_tracks": 21
+    },
+    {
+      "recording_id": "1721091c-4b18-4069-a5c8-62034d81b232",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 6,
+      "primary_artist_serving_tracks": 31
+    },
+    {
+      "recording_id": "f4061625-1180-496c-87af-6806aee8ddf1",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 8,
+      "primary_artist_serving_tracks": 41
+    },
+    {
+      "recording_id": "b11a5ceb-ef15-4cd9-841e-44b3b76a06f9",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 6,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "08c98fda-d106-4a04-aa02-cb56a7db7b06",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 12,
+      "primary_artist_serving_tracks": 3
+    },
+    {
+      "recording_id": "e31f5137-310b-45e9-9878-ad3475ea9385",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 9,
+      "primary_artist_serving_tracks": 21
+    },
+    {
+      "recording_id": "6a198f66-5a14-47a7-be51-972a9f166fa1",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 18,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "f5647764-31f7-4511-9f20-44cbe41c4070",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 48,
+      "primary_artist_serving_tracks": 38
+    },
+    {
+      "recording_id": "89c2c388-b93c-4546-b2cf-e19635cd1d51",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 26,
+      "primary_artist_serving_tracks": 56
+    },
+    {
+      "recording_id": "361008f3-5b36-4289-8433-64ea2cf065b0",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 33,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "e36b2934-8f07-4ee4-88bf-b88edb66b80c",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 54,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "943c1f22-9077-4021-bc5b-a673613b6131",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 20,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "05a13405-886d-4b0b-bfa7-1ac37557fd1b",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 23,
+      "primary_artist_serving_tracks": 9
+    },
+    {
+      "recording_id": "4ff41726-d2f8-4b4d-af70-bc31d096ceec",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 121,
+      "primary_artist_serving_tracks": 37
+    },
+    {
+      "recording_id": "ae687a54-7929-430a-bcf2-8476ad979f2b",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 111,
+      "primary_artist_serving_tracks": 37
+    },
+    {
+      "recording_id": "395bd5a1-79cc-4e04-8869-ca9eabc78d09",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 177,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "24dd7fe2-068b-456f-93f2-1eb5400f03dd",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 320,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "75d3e995-b900-44fe-b6ed-b6bf1a534468",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 207,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "d89c8e16-a043-4c58-8752-727fd1fcca39",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 210,
+      "primary_artist_serving_tracks": 6
+    },
+    {
+      "recording_id": "32fcf8b3-8aa8-4c64-8d9f-30656af8b688",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 10,
+      "primary_artist_serving_tracks": 60
+    },
+    {
+      "recording_id": "6707c092-c5bb-4623-afb6-60401a298549",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 19,
+      "primary_artist_serving_tracks": 49
+    },
+    {
+      "recording_id": "916cab11-63ad-4741-94db-9fe532d9caf0",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 12,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "7486fea4-cd86-4d88-a63d-6e14bd922c89",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 11,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "d97b08bf-ccf7-4257-8f12-545e4dfca561",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 19,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "3fc012a7-91bc-479e-87c2-3f9ce85313b9",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 12,
+      "primary_artist_serving_tracks": 18
+    },
+    {
+      "recording_id": "7f1f889b-1079-4fc5-b672-7becc760678b",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 90,
+      "primary_artist_serving_tracks": 67
+    },
+    {
+      "recording_id": "15210102-3006-492a-a356-2f177025011c",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 70,
+      "primary_artist_serving_tracks": 59
+    },
+    {
+      "recording_id": "01365ca1-843a-4dd4-88e5-7df5f33ce76f",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 26,
+      "primary_artist_serving_tracks": 3
+    },
+    {
+      "recording_id": "6c7f8c3d-0d86-4b22-a7c5-4c66189fd4f0",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 87,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "efa145f1-a7e9-497c-a9fe-51fd90026ff1",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 94,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "5e4af99e-d306-4396-9e0f-721014d2a926",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 64,
+      "primary_artist_serving_tracks": 26
+    },
+    {
+      "recording_id": "16189c0a-bbc0-43ad-9371-b61b4298b4ed",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 105,
+      "primary_artist_serving_tracks": 74
+    },
+    {
+      "recording_id": "fe8b367d-78ef-4ec3-9c9a-ff3435a65d5b",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 376,
+      "primary_artist_serving_tracks": 35
+    },
+    {
+      "recording_id": "69800340-d7f7-48d3-ad81-2b5a46c428de",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 517,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "a2ffbb56-cd7b-4d85-bf93-1d53dfa56308",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 598,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "21df40a4-d3e3-4c08-999b-790fbd074181",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 109,
+      "primary_artist_serving_tracks": 6
+    },
+    {
+      "recording_id": "4c0566be-d3d9-42b2-964d-cf349972123b",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 709,
+      "primary_artist_serving_tracks": 13
+    },
+    {
+      "recording_id": "a105a937-d422-4518-8d02-e1d829fbe048",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 5,
+      "primary_artist_serving_tracks": 31
+    },
+    {
+      "recording_id": "9b57ee71-5c07-4632-9e68-173b6c94bf18",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 10,
+      "primary_artist_serving_tracks": 49
+    },
+    {
+      "recording_id": "b2cc5919-3129-44f2-bfaf-231274a33780",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 9,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "f4a90942-6588-4baf-b83c-ee87c3da3b8d",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 15,
+      "primary_artist_serving_tracks": 3
+    },
+    {
+      "recording_id": "66b65d42-3c09-40a4-9956-92f795fbd0dd",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 13,
+      "primary_artist_serving_tracks": 21
+    },
+    {
+      "recording_id": "39586d48-0dc3-4215-a329-2b4fc5ecd9c0",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 9,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "bee6d1fb-55d5-4da8-9c42-96634878a5d2",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 45,
+      "primary_artist_serving_tracks": 64
+    },
+    {
+      "recording_id": "409653d8-5d1e-42fd-903c-b96af2c06604",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 23,
+      "primary_artist_serving_tracks": 38
+    },
+    {
+      "recording_id": "ff701bef-2637-4463-b76d-8ad1a60b3036",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 21,
+      "primary_artist_serving_tracks": 4
+    },
+    {
+      "recording_id": "d6bcc45c-2567-4abb-91bc-2ff39a98bbf9",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 76,
+      "primary_artist_serving_tracks": 4
+    },
+    {
+      "recording_id": "a6e6d123-ec36-4a68-89d7-82ce804f2bec",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 25,
+      "primary_artist_serving_tracks": 22
+    },
+    {
+      "recording_id": "fbee7918-d372-42c5-8310-ef1069b6a99e",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 34,
+      "primary_artist_serving_tracks": 6
+    },
+    {
+      "recording_id": "e406dffd-b2a3-4d6f-aa1b-e34fc9e2c69a",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 575,
+      "primary_artist_serving_tracks": 67
+    },
+    {
+      "recording_id": "8fd48f3d-03b3-4767-abdf-95a8c4e082e6",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 160,
+      "primary_artist_serving_tracks": 35
+    },
+    {
+      "recording_id": "1d5300eb-2990-481f-b795-dc1da22267f6",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 351,
+      "primary_artist_serving_tracks": 4
+    },
+    {
+      "recording_id": "5913b554-e0b5-4e37-aa95-18cb1515390a",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 343,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "bcd54ab6-9552-44cd-a09d-d46a8a374c35",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 342,
+      "primary_artist_serving_tracks": 21
+    },
+    {
+      "recording_id": "6d75e581-54a5-4e7c-a22c-8a31c274406c",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 340,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "5ba4f6f7-5fdf-46da-af40-c8fb4737363a",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 8,
+      "primary_artist_serving_tracks": 66
+    },
+    {
+      "recording_id": "7ad8033c-131d-4f0a-8346-ceea26f3a885",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 10,
+      "primary_artist_serving_tracks": 49
+    },
+    {
+      "recording_id": "208680b9-47c2-4356-bd0b-94a44133cf88",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 13,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "4c5773ea-8e0c-458d-b031-38f483f924e7",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 6,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "5d68b992-a606-49e0-83f3-5bb7a6582aca",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 18,
+      "primary_artist_serving_tracks": 16
+    },
+    {
+      "recording_id": "ebcbceb4-3259-45c1-a386-e451f6c0f0ae",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 8,
+      "primary_artist_serving_tracks": 9
+    },
+    {
+      "recording_id": "f09906ab-011c-4ce1-a0b5-ef4293eb3e2e",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 49,
+      "primary_artist_serving_tracks": 64
+    },
+    {
+      "recording_id": "8c85f602-3b60-4ec6-8d60-fdc48731da99",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 51,
+      "primary_artist_serving_tracks": 45
+    },
+    {
+      "recording_id": "a055ad2d-1185-4f23-9bf5-7bca6b33c80c",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 89,
+      "primary_artist_serving_tracks": 4
+    },
+    {
+      "recording_id": "b8c9c3f6-b89f-486c-a3e0-05a8a0ffebe6",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 60,
+      "primary_artist_serving_tracks": 3
+    },
+    {
+      "recording_id": "ab9774d0-c789-4ccc-8fe5-d165414f0a32",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 38,
+      "primary_artist_serving_tracks": 23
+    },
+    {
+      "recording_id": "dfa72762-9415-4e91-8452-0ff491345a16",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 57,
+      "primary_artist_serving_tracks": 14
+    },
+    {
+      "recording_id": "e6fb95e6-6a94-47ad-91fb-ddfd5688867c",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 124,
+      "primary_artist_serving_tracks": 74
+    },
+    {
+      "recording_id": "ae4f6009-ffe6-472f-bfd2-8868ca9638ac",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 127,
+      "primary_artist_serving_tracks": 35
+    },
+    {
+      "recording_id": "65771c02-9096-46ee-a105-277853520279",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 269,
+      "primary_artist_serving_tracks": 3
+    },
+    {
+      "recording_id": "87bf04f8-c29e-46e8-9ac4-6b2a7ce65154",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 324,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "c817bb5b-6596-4d88-a5c9-b40875aac84b",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 232,
+      "primary_artist_serving_tracks": 19
+    },
+    {
+      "recording_id": "b38f9ded-8ac3-409e-82c3-187495e4da47",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 634,
+      "primary_artist_serving_tracks": 7
+    },
+    {
+      "recording_id": "8a9e715a-c085-450d-8f57-0e8fe6560a71",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 5,
+      "primary_artist_serving_tracks": 31
+    },
+    {
+      "recording_id": "d8503926-36f2-4c68-8345-d36beb975716",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 10,
+      "primary_artist_serving_tracks": 57
+    },
+    {
+      "recording_id": "85cb5862-14b4-4cd5-9ef5-633e97302959",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 11,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "6a5ee489-2dc8-4380-ae2b-e4fd830afaa3",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 7,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "b398015a-d406-45fa-9901-fa91986e76ee",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 15,
+      "primary_artist_serving_tracks": 12
+    },
+    {
+      "recording_id": "f414e68b-56d4-4932-9bb8-9e570e8ad569",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 14,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "94793eb6-88c9-4b0e-b857-ee2b52ecba3f",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 85,
+      "primary_artist_serving_tracks": 35
+    },
+    {
+      "recording_id": "b66dd4d2-a376-4eae-a538-a8fd7ce5b219",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 61,
+      "primary_artist_serving_tracks": 50
+    },
+    {
+      "recording_id": "7bb32fbe-1720-40e6-bf2b-dddbb3618ee4",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 61,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "72a1981c-74c0-43c6-a179-40858bb126b9",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 52,
+      "primary_artist_serving_tracks": 3
+    },
+    {
+      "recording_id": "6e959c35-64b6-4ce8-a9b8-5ef4d79bfd21",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 27,
+      "primary_artist_serving_tracks": 14
+    },
+    {
+      "recording_id": "1c1e9119-7a7a-48b5-b626-7fe9ce89fdae",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 20,
+      "primary_artist_serving_tracks": 15
+    },
+    {
+      "recording_id": "0a1d4a69-14ce-43aa-b112-5d075b5894e7",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 153,
+      "primary_artist_serving_tracks": 56
+    },
+    {
+      "recording_id": "ab6f46b2-4938-450c-b125-14e6f223a662",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 200,
+      "primary_artist_serving_tracks": 67
+    },
+    {
+      "recording_id": "ae03cb2e-1a97-4bd2-a7c8-51b1dc29becf",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 254,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "580f4553-e29a-4d19-989c-1b097b76de48",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 1110,
+      "primary_artist_serving_tracks": 3
+    },
+    {
+      "recording_id": "7e9e29c6-c643-41bb-bd1c-f77e4a453719",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 392,
+      "primary_artist_serving_tracks": 9
+    },
+    {
+      "recording_id": "3eb61fcf-d2aa-47d0-ab08-073ca47422a4",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 157,
+      "primary_artist_serving_tracks": 24
+    },
+    {
+      "recording_id": "ac45abb2-b8c7-4c27-aa5a-966a1f2bfcc4",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 15,
+      "primary_artist_serving_tracks": 59
+    },
+    {
+      "recording_id": "1021360f-9b96-4871-bac8-8360dfd44481",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 18,
+      "primary_artist_serving_tracks": 50
+    },
+    {
+      "recording_id": "55d411b3-d69d-4f46-8bd7-d67664f464b7",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 17,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "b8253ba6-c821-4445-81f6-0330ebaaa38c",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 5,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "9d43bfe7-e116-46ea-be56-eff68588c8de",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 14,
+      "primary_artist_serving_tracks": 23
+    },
+    {
+      "recording_id": "cbe37117-2cce-47a2-89c5-49f08fa07051",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 8,
+      "primary_artist_serving_tracks": 9
+    },
+    {
+      "recording_id": "cdfca5b2-da1f-4c54-aa2f-994b5af4c2f6",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 38,
+      "primary_artist_serving_tracks": 31
+    },
+    {
+      "recording_id": "f59ff62c-06f9-4aee-98e3-b1c9e606122e",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 20,
+      "primary_artist_serving_tracks": 45
+    },
+    {
+      "recording_id": "1d3f605b-12ac-42c5-ae32-73b941c8ce3c",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 48,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "1166c486-02e3-40ad-a4ab-0d6d353ab340",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 44,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "f6ba7b1a-d43e-4352-bd83-a5bde6d063e2",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 22,
+      "primary_artist_serving_tracks": 20
+    },
+    {
+      "recording_id": "a82d9640-9892-4901-93c2-f615327b0ae4",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 44,
+      "primary_artist_serving_tracks": 10
+    },
+    {
+      "recording_id": "336a7ab5-422f-4c05-90f5-f09931daaafd",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 151,
+      "primary_artist_serving_tracks": 56
+    },
+    {
+      "recording_id": "9df19dae-b00b-49e0-8528-d2f2ebf7193a",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 195,
+      "primary_artist_serving_tracks": 67
+    },
+    {
+      "recording_id": "3144d854-f015-4dc6-b7bd-060f140beae7",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 158,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "958c4b70-caa0-4306-be9c-3132de600605",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 182,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "bfaf6e6e-4f01-4471-844a-dc7a74194286",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 100,
+      "primary_artist_serving_tracks": 30
+    },
+    {
+      "recording_id": "df1fd341-2119-441e-a863-7d21eaa3ab94",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 285,
+      "primary_artist_serving_tracks": 21
+    },
+    {
+      "recording_id": "6ea38578-6fee-4165-b171-f2331572ed10",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 6,
+      "primary_artist_serving_tracks": 31
+    },
+    {
+      "recording_id": "0ee3bc99-464c-4224-a0d9-79bc88bdfe6d",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 9,
+      "primary_artist_serving_tracks": 50
+    },
+    {
+      "recording_id": "5afe1181-0257-4d4a-b6a3-21528b03389a",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 18,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "c57480d6-ccca-4a83-a2ba-0ed1d9b9dae0",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 7,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "4b7a0535-9f24-43da-9706-c1ded1a4f565",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 8,
+      "primary_artist_serving_tracks": 22
+    },
+    {
+      "recording_id": "06b6a3a0-ac2f-4fe7-8493-01abe060d7a2",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 19,
+      "primary_artist_serving_tracks": 6
+    },
+    {
+      "recording_id": "47de183e-f30f-4c94-b8c1-7e357850cea1",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 29,
+      "primary_artist_serving_tracks": 31
+    },
+    {
+      "recording_id": "88b1ae8f-9189-402e-b792-cc9e19ecdece",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 39,
+      "primary_artist_serving_tracks": 77
+    },
+    {
+      "recording_id": "9893a5d2-e15e-4b29-8d23-2df66dcd3e9d",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 83,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "48323300-8f64-4577-9d2e-f942cf95b6ee",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 23,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "ce4c7ab7-90fb-4698-8478-b9651343980d",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 70,
+      "primary_artist_serving_tracks": 25
+    },
+    {
+      "recording_id": "5464932c-717e-44fd-b6eb-e3327459f586",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 52,
+      "primary_artist_serving_tracks": 22
+    },
+    {
+      "recording_id": "f72de2bd-df8c-48d5-be7e-c4c56c986907",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 228,
+      "primary_artist_serving_tracks": 79
+    },
+    {
+      "recording_id": "0dcb877b-9aeb-4e12-a908-daef3f4b238b",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 349,
+      "primary_artist_serving_tracks": 37
+    },
+    {
+      "recording_id": "a927d391-dbd1-4d38-945e-e6d1dcb7cdaa",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 157,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "27a3e84a-bdae-4fc3-9440-218371c6143d",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 329,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "079ee901-df42-4b44-b32d-7973bad674c3",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 183,
+      "primary_artist_serving_tracks": 17
+    },
+    {
+      "recording_id": "533ec4cf-e16a-42e9-8faa-16931454990c",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 184,
+      "primary_artist_serving_tracks": 25
+    },
+    {
+      "recording_id": "b4a854da-0252-44fd-a840-1899b0ea0f9f",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 19,
+      "primary_artist_serving_tracks": 59
+    },
+    {
+      "recording_id": "4be0ba4a-6638-4713-8054-c12808209e1e",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 16,
+      "primary_artist_serving_tracks": 41
+    },
+    {
+      "recording_id": "6c3c1fac-41df-4441-ac26-682f2c3f8a79",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 10,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "a811778d-2e10-456e-ac96-fb203643b05e",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 12,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "f48fc9e2-0321-4a63-81be-8e77e0c55a70",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 8,
+      "primary_artist_serving_tracks": 20
+    },
+    {
+      "recording_id": "0826b17d-f735-426c-893d-08332b32c5a2",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 9,
+      "primary_artist_serving_tracks": 18
+    },
+    {
+      "recording_id": "37facce4-a471-4731-8d2d-21181864fcbb",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 42,
+      "primary_artist_serving_tracks": 35
+    },
+    {
+      "recording_id": "fae37118-79b7-457e-91b2-6b02b28a6e75",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 81,
+      "primary_artist_serving_tracks": 55
+    },
+    {
+      "recording_id": "3eb92bcc-103e-4f34-bbcf-5754a9a90571",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 36,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "a80a922f-8d40-4b1d-a77e-a4ff09951c02",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 42,
+      "primary_artist_serving_tracks": 4
+    },
+    {
+      "recording_id": "33aafce6-f82c-40ae-9946-9093faa137eb",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 39,
+      "primary_artist_serving_tracks": 9
+    },
+    {
+      "recording_id": "8ae6da7e-9e85-4bfa-9416-5e1a4bf57750",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 85,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "4f17661c-a517-4b88-aee0-aa7667723f53",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 276,
+      "primary_artist_serving_tracks": 56
+    },
+    {
+      "recording_id": "8cd9dcd7-dc3e-44de-b4fa-6a7220ea55b0",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 449,
+      "primary_artist_serving_tracks": 67
+    },
+    {
+      "recording_id": "05b394e8-3b2c-4cc4-9a2c-cbe2814d362c",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 370,
+      "primary_artist_serving_tracks": 5
+    },
+    {
+      "recording_id": "5d95ebdd-dc7f-465b-b71c-9169fc56798f",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 366,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "44e88237-bdb1-4176-9687-714f0d9f6f76",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 459,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "e6d894a9-8593-4b90-966a-9ce743365c3e",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 594,
+      "primary_artist_serving_tracks": 13
+    },
+    {
+      "recording_id": "005d687c-8b88-4181-9cf7-615bdf643206",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 19,
+      "primary_artist_serving_tracks": 41
+    },
+    {
+      "recording_id": "7fcd594c-f811-4569-8580-59e337618b84",
+      "support_band": "low",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 13,
+      "primary_artist_serving_tracks": 33
+    },
+    {
+      "recording_id": "c79c2dff-d133-4ca4-9553-0f25a8dd3908",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 6,
+      "primary_artist_serving_tracks": 4
+    },
+    {
+      "recording_id": "7af531ed-7889-43d9-8943-337e62572271",
+      "support_band": "low",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 5,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "fe081561-c2ff-47c9-9f11-00c42e82ea51",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 15,
+      "primary_artist_serving_tracks": 12
+    },
+    {
+      "recording_id": "6c4c25dc-5f62-4ccc-9d5b-ad4e89cc6e42",
+      "support_band": "low",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 16,
+      "primary_artist_serving_tracks": 21
+    },
+    {
+      "recording_id": "b83d6a7f-1aeb-4cfa-9b33-54dad66fc75e",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 30,
+      "primary_artist_serving_tracks": 50
+    },
+    {
+      "recording_id": "97655b4e-ade8-4cb2-87a7-0e16f6e9768c",
+      "support_band": "medium",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 39,
+      "primary_artist_serving_tracks": 64
+    },
+    {
+      "recording_id": "8e753cf0-d981-4983-92db-e02a90316adf",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 20,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "ea05e66c-6664-445e-b7f2-bc46adcd2a02",
+      "support_band": "medium",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 75,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "aae79838-551f-421f-ba23-67c7c5f20b0d",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 89,
+      "primary_artist_serving_tracks": 6
+    },
+    {
+      "recording_id": "602dd2ca-9a70-4d55-9a31-3002d221ded1",
+      "support_band": "medium",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 50,
+      "primary_artist_serving_tracks": 11
+    },
+    {
+      "recording_id": "e232b26b-2100-4269-9f96-3f3f49c57c2d",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "multi",
+      "training_listeners": 689,
+      "primary_artist_serving_tracks": 37
+    },
+    {
+      "recording_id": "3f5b81a9-7138-4a65-9446-99cd549fe3fe",
+      "support_band": "high",
+      "discography_band": "high",
+      "credits_band": "single",
+      "training_listeners": 106,
+      "primary_artist_serving_tracks": 35
+    },
+    {
+      "recording_id": "d112130a-9d70-402b-b640-993cda86dda0",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "multi",
+      "training_listeners": 213,
+      "primary_artist_serving_tracks": 1
+    },
+    {
+      "recording_id": "8cb4c853-57cb-493f-aa7f-4a1511a3bca5",
+      "support_band": "high",
+      "discography_band": "low",
+      "credits_band": "single",
+      "training_listeners": 177,
+      "primary_artist_serving_tracks": 2
+    },
+    {
+      "recording_id": "beae1f83-cedc-4be7-997f-495b2026b310",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "multi",
+      "training_listeners": 118,
+      "primary_artist_serving_tracks": 25
+    },
+    {
+      "recording_id": "143e0f31-f37c-47cf-a4bc-bbdf47465cc7",
+      "support_band": "high",
+      "discography_band": "medium",
+      "credits_band": "single",
+      "training_listeners": 103,
+      "primary_artist_serving_tracks": 18
+    }
+  ],
+  "anchors": [
+    "d90934be-302a-4e0d-a1dd-b94df3421f33"
+  ],
+  "examples": {
+    "d90934be-302a-4e0d-a1dd-b94df3421f33": {
+      "title": "Pink + White",
+      "artists": [
+        "Frank Ocean"
+      ],
+      "global_top_10": [
+        {
+          "rank": 1,
+          "recording_id": "3e341bc1-16e2-43e3-adf5-d7a8c2059b0d",
+          "title": "Nights",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "same",
+          "score": 0.48946245897117,
+          "shared_training_listeners": 308
+        },
+        {
+          "rank": 2,
+          "recording_id": "fe8b367d-78ef-4ec3-9c9a-ff3435a65d5b",
+          "title": "Ivy",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "same",
+          "score": 0.48055793308969086,
+          "shared_training_listeners": 287
+        },
+        {
+          "rank": 3,
+          "recording_id": "039326dc-e853-4de8-84c5-dd91c31d4256",
+          "title": "Self Control",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "same",
+          "score": 0.42938816683712905,
+          "shared_training_listeners": 240
+        },
+        {
+          "rank": 4,
+          "recording_id": "a1f25623-f56c-4f36-bcce-67488d04e7cc",
+          "title": "White Ferrari",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "same",
+          "score": 0.41310389048150714,
+          "shared_training_listeners": 246
+        },
+        {
+          "rank": 5,
+          "recording_id": "004eedd5-8396-4eef-9de2-940e5ca9a7c0",
+          "title": "Nikes",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "same",
+          "score": 0.3797658515942912,
+          "shared_training_listeners": 200
+        },
+        {
+          "rank": 6,
+          "recording_id": "88429f7d-3407-4a8c-8741-e072e03fc71f",
+          "title": "Lost",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "same",
+          "score": 0.3788935473366301,
+          "shared_training_listeners": 254
+        },
+        {
+          "rank": 7,
+          "recording_id": "3f23dd2a-a70a-4d6e-a5b1-ae3f22589dd7",
+          "title": "Thinkin Bout You",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "same",
+          "score": 0.3721696287299585,
+          "shared_training_listeners": 252
+        },
+        {
+          "rank": 8,
+          "recording_id": "c954a317-0690-4749-abcb-39f74423509e",
+          "title": "Solo",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "same",
+          "score": 0.3693266027720949,
+          "shared_training_listeners": 188
+        },
+        {
+          "rank": 9,
+          "recording_id": "1cb2d6e8-22dc-44f1-b82a-bfe82f18cfde",
+          "title": "Skyline To",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "same",
+          "score": 0.3464098232230976,
+          "shared_training_listeners": 160
+        },
+        {
+          "rank": 10,
+          "recording_id": "c3e901e3-f2fb-4b84-add4-ec16ce173476",
+          "title": "Seigfried",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "same",
+          "score": 0.3414290905771378,
+          "shared_training_listeners": 163
+        }
+      ],
+      "first_cross_artist_at_depth": [
+        {
+          "rank": 15,
+          "recording_id": "e232b26b-2100-4269-9f96-3f3f49c57c2d",
+          "title": "See You Again",
+          "artists": [
+            "Tyler, The Creator",
+            "Kali Uchis"
+          ],
+          "relation": "cross",
+          "score": 0.32380038739840905,
+          "shared_training_listeners": 265
+        },
+        {
+          "rank": 17,
+          "recording_id": "b9648e9e-e8b9-4db1-943e-eb1f6db72257",
+          "title": "EARFQUAKE",
+          "artists": [
+            "Tyler, The Creator"
+          ],
+          "relation": "cross",
+          "score": 0.31538297555250516,
+          "shared_training_listeners": 245
+        },
+        {
+          "rank": 21,
+          "recording_id": "b5e1e12f-8832-4ba4-b772-de15e2db2009",
+          "title": "Alright",
+          "artists": [
+            "Kendrick Lamar"
+          ],
+          "relation": "cross",
+          "score": 0.29292503373283596,
+          "shared_training_listeners": 243
+        },
+        {
+          "rank": 22,
+          "recording_id": "ac19684f-febb-47ae-8d5f-72a4c4c1aa3d",
+          "title": "luther",
+          "artists": [
+            "Kendrick Lamar",
+            "SZA"
+          ],
+          "relation": "cross",
+          "score": 0.2871957958086826,
+          "shared_training_listeners": 251
+        },
+        {
+          "rank": 24,
+          "recording_id": "ed2214b2-f04f-4eec-b41e-ea0ae0d5cae0",
+          "title": "ARE WE STILL FRIENDS?",
+          "artists": [
+            "Tyler, The Creator"
+          ],
+          "relation": "cross",
+          "score": 0.284282283257621,
+          "shared_training_listeners": 197
+        }
+      ],
+      "first_catalog_constrained_cross_artist": [
+        {
+          "rank": 15,
+          "recording_id": "e232b26b-2100-4269-9f96-3f3f49c57c2d",
+          "title": "See You Again",
+          "artists": [
+            "Tyler, The Creator",
+            "Kali Uchis"
+          ],
+          "relation": "cross",
+          "score": 0.32380038739840905,
+          "shared_training_listeners": 265
+        },
+        {
+          "rank": 17,
+          "recording_id": "b9648e9e-e8b9-4db1-943e-eb1f6db72257",
+          "title": "EARFQUAKE",
+          "artists": [
+            "Tyler, The Creator"
+          ],
+          "relation": "cross",
+          "score": 0.31538297555250516,
+          "shared_training_listeners": 245
+        },
+        {
+          "rank": 21,
+          "recording_id": "b5e1e12f-8832-4ba4-b772-de15e2db2009",
+          "title": "Alright",
+          "artists": [
+            "Kendrick Lamar"
+          ],
+          "relation": "cross",
+          "score": 0.29292503373283596,
+          "shared_training_listeners": 243
+        },
+        {
+          "rank": 22,
+          "recording_id": "ac19684f-febb-47ae-8d5f-72a4c4c1aa3d",
+          "title": "luther",
+          "artists": [
+            "Kendrick Lamar",
+            "SZA"
+          ],
+          "relation": "cross",
+          "score": 0.2871957958086826,
+          "shared_training_listeners": 251
+        },
+        {
+          "rank": 24,
+          "recording_id": "ed2214b2-f04f-4eec-b41e-ea0ae0d5cae0",
+          "title": "ARE WE STILL FRIENDS?",
+          "artists": [
+            "Tyler, The Creator"
+          ],
+          "relation": "cross",
+          "score": 0.284282283257621,
+          "shared_training_listeners": 197
+        }
+      ]
+    },
+    "08d71655-3cb4-4db2-bfd0-806c266be64b": {
+      "title": "London Song",
+      "artists": [
+        "Ninajirachi"
+      ],
+      "global_top_10": [
+        {
+          "rank": 1,
+          "recording_id": "c0c73a03-5d39-411d-9c93-7ce71009c2a1",
+          "title": "CSIRAC",
+          "artists": [
+            "Ninajirachi"
+          ],
+          "relation": "same",
+          "score": 0.7415646181157742,
+          "shared_training_listeners": 385
+        },
+        {
+          "rank": 2,
+          "recording_id": "9734a8b1-7cc3-4b04-9422-b55a20e34492",
+          "title": "All I Am",
+          "artists": [
+            "Ninajirachi"
+          ],
+          "relation": "same",
+          "score": 0.723938515348588,
+          "shared_training_listeners": 372
+        },
+        {
+          "rank": 3,
+          "recording_id": "b2a9e5a9-278b-4818-be68-5b1be30d7f0e",
+          "title": "Battery Death",
+          "artists": [
+            "Ninajirachi"
+          ],
+          "relation": "same",
+          "score": 0.7223348583477555,
+          "shared_training_listeners": 351
+        },
+        {
+          "rank": 4,
+          "recording_id": "f0807482-0c84-4dd9-acf5-4e5e317b7194",
+          "title": "ฅ^•ﻌ•^ฅ",
+          "artists": [
+            "Ninajirachi"
+          ],
+          "relation": "same",
+          "score": 0.7190054467245665,
+          "shared_training_listeners": 360
+        },
+        {
+          "rank": 5,
+          "recording_id": "1acda0b9-4e9a-429d-90a5-89f1daa16291",
+          "title": "Delete",
+          "artists": [
+            "Ninajirachi"
+          ],
+          "relation": "same",
+          "score": 0.7123015024228846,
+          "shared_training_listeners": 397
+        },
+        {
+          "rank": 6,
+          "recording_id": "95461b73-b0ab-4b33-9433-73b3ba3286d5",
+          "title": "Sing Good",
+          "artists": [
+            "Ninajirachi"
+          ],
+          "relation": "same",
+          "score": 0.7018767433295283,
+          "shared_training_listeners": 330
+        },
+        {
+          "rank": 7,
+          "recording_id": "45480539-6f04-45c0-9ad3-5ecaa2f00ca1",
+          "title": "iPod Touch",
+          "artists": [
+            "Ninajirachi"
+          ],
+          "relation": "same",
+          "score": 0.6956620049731672,
+          "shared_training_listeners": 424
+        },
+        {
+          "rank": 8,
+          "recording_id": "372554be-ed17-414e-9b93-e5e51ff90e1a",
+          "title": "Fuck My Computer",
+          "artists": [
+            "Ninajirachi"
+          ],
+          "relation": "same",
+          "score": 0.6908066945616225,
+          "shared_training_listeners": 410
+        },
+        {
+          "rank": 9,
+          "recording_id": "70c821ed-05f7-4151-975f-40e209a9c6a7",
+          "title": "Infohazard",
+          "artists": [
+            "Ninajirachi"
+          ],
+          "relation": "same",
+          "score": 0.6839327814832713,
+          "shared_training_listeners": 366
+        },
+        {
+          "rank": 10,
+          "recording_id": "f57e5c46-db39-4cf2-ab3a-e2f08f26932c",
+          "title": "All At Once",
+          "artists": [
+            "Ninajirachi"
+          ],
+          "relation": "same",
+          "score": 0.6573892473567704,
+          "shared_training_listeners": 298
+        }
+      ],
+      "first_cross_artist_at_depth": [
+        {
+          "rank": 12,
+          "recording_id": "28d11aed-bd08-486c-bd5e-f0188d9475ad",
+          "title": "Music",
+          "artists": [
+            "underscores"
+          ],
+          "relation": "cross",
+          "score": 0.38399072084108526,
+          "shared_training_listeners": 235
+        },
+        {
+          "rank": 13,
+          "recording_id": "4b64b3e5-bf1e-42c6-bc5d-9469bb49ec40",
+          "title": "Do It",
+          "artists": [
+            "underscores"
+          ],
+          "relation": "cross",
+          "score": 0.3658054189897811,
+          "shared_training_listeners": 214
+        },
+        {
+          "rank": 14,
+          "recording_id": "41f73c9d-3436-494b-95d4-9d56e4e7dfae",
+          "title": "Hollywood Forever",
+          "artists": [
+            "underscores"
+          ],
+          "relation": "cross",
+          "score": 0.3632418783179393,
+          "shared_training_listeners": 207
+        },
+        {
+          "rank": 15,
+          "recording_id": "a5307654-fe44-4fd5-ac73-02fac47190dc",
+          "title": "Lovefield",
+          "artists": [
+            "underscores"
+          ],
+          "relation": "cross",
+          "score": 0.35312653995983573,
+          "shared_training_listeners": 196
+        },
+        {
+          "rank": 16,
+          "recording_id": "ce859623-6241-44a7-8cb1-e57f5ec4c538",
+          "title": "The Peace",
+          "artists": [
+            "underscores"
+          ],
+          "relation": "cross",
+          "score": 0.35053766523811747,
+          "shared_training_listeners": 204
+        }
+      ],
+      "first_catalog_constrained_cross_artist": [
+        {
+          "rank": 12,
+          "recording_id": "28d11aed-bd08-486c-bd5e-f0188d9475ad",
+          "title": "Music",
+          "artists": [
+            "underscores"
+          ],
+          "relation": "cross",
+          "score": 0.38399072084108526,
+          "shared_training_listeners": 235
+        },
+        {
+          "rank": 13,
+          "recording_id": "4b64b3e5-bf1e-42c6-bc5d-9469bb49ec40",
+          "title": "Do It",
+          "artists": [
+            "underscores"
+          ],
+          "relation": "cross",
+          "score": 0.3658054189897811,
+          "shared_training_listeners": 214
+        },
+        {
+          "rank": 14,
+          "recording_id": "41f73c9d-3436-494b-95d4-9d56e4e7dfae",
+          "title": "Hollywood Forever",
+          "artists": [
+            "underscores"
+          ],
+          "relation": "cross",
+          "score": 0.3632418783179393,
+          "shared_training_listeners": 207
+        },
+        {
+          "rank": 15,
+          "recording_id": "a5307654-fe44-4fd5-ac73-02fac47190dc",
+          "title": "Lovefield",
+          "artists": [
+            "underscores"
+          ],
+          "relation": "cross",
+          "score": 0.35312653995983573,
+          "shared_training_listeners": 196
+        },
+        {
+          "rank": 16,
+          "recording_id": "ce859623-6241-44a7-8cb1-e57f5ec4c538",
+          "title": "The Peace",
+          "artists": [
+            "underscores"
+          ],
+          "relation": "cross",
+          "score": 0.35053766523811747,
+          "shared_training_listeners": 204
+        }
+      ]
+    },
+    "0a1d4a69-14ce-43aa-b112-5d075b5894e7": {
+      "title": "Open Arms",
+      "artists": [
+        "SZA",
+        "Travis Scott"
+      ],
+      "global_top_10": [
+        {
+          "rank": 1,
+          "recording_id": "28d18425-e859-42d6-9eb6-e52665442cb7",
+          "title": "Nobody Gets Me",
+          "artists": [
+            "SZA"
+          ],
+          "relation": "same",
+          "score": 0.26555612895561553,
+          "shared_training_listeners": 77
+        },
+        {
+          "rank": 2,
+          "recording_id": "6cf2ac53-82d4-4c6d-94ca-083cfd23db6d",
+          "title": "Snooze",
+          "artists": [
+            "SZA"
+          ],
+          "relation": "same",
+          "score": 0.2611308762023171,
+          "shared_training_listeners": 100
+        },
+        {
+          "rank": 3,
+          "recording_id": "9b6b096f-36d8-4297-b181-ea501c4b41a2",
+          "title": "Saturn",
+          "artists": [
+            "SZA"
+          ],
+          "relation": "same",
+          "score": 0.24158683251160437,
+          "shared_training_listeners": 78
+        },
+        {
+          "rank": 4,
+          "recording_id": "f5e54962-d384-435f-8006-fbb872790c73",
+          "title": "I Hate U",
+          "artists": [
+            "SZA"
+          ],
+          "relation": "same",
+          "score": 0.23954438262585415,
+          "shared_training_listeners": 61
+        },
+        {
+          "rank": 5,
+          "recording_id": "dc80e9a0-8282-4bea-8cdb-a7acdeb7f692",
+          "title": "Good Days",
+          "artists": [
+            "SZA"
+          ],
+          "relation": "same",
+          "score": 0.23465656008462035,
+          "shared_training_listeners": 82
+        },
+        {
+          "rank": 6,
+          "recording_id": "238be1c9-7e29-445d-8bbc-f7216afaed95",
+          "title": "Far",
+          "artists": [
+            "SZA"
+          ],
+          "relation": "same",
+          "score": 0.23269233395129166,
+          "shared_training_listeners": 49
+        },
+        {
+          "rank": 7,
+          "recording_id": "52dc5433-ce6f-4946-8b71-333e66bd37b8",
+          "title": "Kill Bill",
+          "artists": [
+            "SZA"
+          ],
+          "relation": "same",
+          "score": 0.21095262506092186,
+          "shared_training_listeners": 94
+        },
+        {
+          "rank": 8,
+          "recording_id": "2b3818ab-5530-4b14-9901-7ad15f06a03d",
+          "title": "Conceited",
+          "artists": [
+            "SZA"
+          ],
+          "relation": "same",
+          "score": 0.20169460271972114,
+          "shared_training_listeners": 45
+        },
+        {
+          "rank": 9,
+          "recording_id": "e243a9b1-cce4-4790-8b3b-5c1eca7193bc",
+          "title": "Blind",
+          "artists": [
+            "SZA"
+          ],
+          "relation": "same",
+          "score": 0.19924617254436103,
+          "shared_training_listeners": 48
+        },
+        {
+          "rank": 10,
+          "recording_id": "0ee56896-15cf-4baa-8b48-0ad4ca989269",
+          "title": "Special",
+          "artists": [
+            "SZA"
+          ],
+          "relation": "same",
+          "score": 0.19898716983555928,
+          "shared_training_listeners": 45
+        }
+      ],
+      "first_cross_artist_at_depth": [
+        {
+          "rank": 27,
+          "recording_id": "f56a6ad1-59ed-49fa-8d6f-b1f1aaaf5eeb",
+          "title": "Superpowers",
+          "artists": [
+            "Daniel Caesar"
+          ],
+          "relation": "cross",
+          "score": 0.13830716232026583,
+          "shared_training_listeners": 46
+        },
+        {
+          "rank": 29,
+          "recording_id": "aafb433d-5124-45f9-93c3-e308ec853131",
+          "title": "Die for You",
+          "artists": [
+            "The Weeknd"
+          ],
+          "relation": "cross",
+          "score": 0.133634835399101,
+          "shared_training_listeners": 65
+        },
+        {
+          "rank": 30,
+          "recording_id": "d90934be-302a-4e0d-a1dd-b94df3421f33",
+          "title": "Pink + White",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "cross",
+          "score": 0.13353671065837883,
+          "shared_training_listeners": 73
+        },
+        {
+          "rank": 31,
+          "recording_id": "80326c23-7965-47df-82bc-d2a250465e3c",
+          "title": "After the Storm",
+          "artists": [
+            "Kali Uchis",
+            "Tyler, The Creator",
+            "Bootsy Collins"
+          ],
+          "relation": "cross",
+          "score": 0.12999835246489713,
+          "shared_training_listeners": 55
+        },
+        {
+          "rank": 32,
+          "recording_id": "cf63a0de-a055-4f2a-bdbd-52942fb614a2",
+          "title": "Let Me Go",
+          "artists": [
+            "Daniel Caesar"
+          ],
+          "relation": "cross",
+          "score": 0.12356217588769844,
+          "shared_training_listeners": 37
+        }
+      ],
+      "first_catalog_constrained_cross_artist": [
+        {
+          "rank": 27,
+          "recording_id": "f56a6ad1-59ed-49fa-8d6f-b1f1aaaf5eeb",
+          "title": "Superpowers",
+          "artists": [
+            "Daniel Caesar"
+          ],
+          "relation": "cross",
+          "score": 0.13830716232026583,
+          "shared_training_listeners": 46
+        },
+        {
+          "rank": 29,
+          "recording_id": "aafb433d-5124-45f9-93c3-e308ec853131",
+          "title": "Die for You",
+          "artists": [
+            "The Weeknd"
+          ],
+          "relation": "cross",
+          "score": 0.133634835399101,
+          "shared_training_listeners": 65
+        },
+        {
+          "rank": 30,
+          "recording_id": "d90934be-302a-4e0d-a1dd-b94df3421f33",
+          "title": "Pink + White",
+          "artists": [
+            "Frank Ocean"
+          ],
+          "relation": "cross",
+          "score": 0.13353671065837883,
+          "shared_training_listeners": 73
+        },
+        {
+          "rank": 31,
+          "recording_id": "80326c23-7965-47df-82bc-d2a250465e3c",
+          "title": "After the Storm",
+          "artists": [
+            "Kali Uchis",
+            "Tyler, The Creator",
+            "Bootsy Collins"
+          ],
+          "relation": "cross",
+          "score": 0.12999835246489713,
+          "shared_training_listeners": 55
+        },
+        {
+          "rank": 32,
+          "recording_id": "cf63a0de-a055-4f2a-bdbd-52942fb614a2",
+          "title": "Let Me Go",
+          "artists": [
+            "Daniel Caesar"
+          ],
+          "relation": "cross",
+          "score": 0.12356217588769844,
+          "shared_training_listeners": 37
+        }
+      ]
+    },
+    "0dcb877b-9aeb-4e12-a908-daef3f4b238b": {
+      "title": "Break it off",
+      "artists": [
+        "PinkPantheress"
+      ],
+      "global_top_10": [
+        {
+          "rank": 1,
+          "recording_id": "5fd04647-4a8b-436b-8ba7-ebe31046b69d",
+          "title": "I must apologise",
+          "artists": [
+            "PinkPantheress"
+          ],
+          "relation": "same",
+          "score": 0.5303664156065218,
+          "shared_training_listeners": 223
+        },
+        {
+          "rank": 2,
+          "recording_id": "cdfe8a75-28c0-4029-831b-e61257519f4a",
+          "title": "Pain",
+          "artists": [
+            "PinkPantheress"
+          ],
+          "relation": "same",
+          "score": 0.4910591558928836,
+          "shared_training_listeners": 257
+        },
+        {
+          "rank": 3,
+          "recording_id": "16976154-03e7-47ce-b410-a7d6ad79421b",
+          "title": "Passion",
+          "artists": [
+            "PinkPantheress"
+          ],
+          "relation": "same",
+          "score": 0.4148654819314392,
+          "shared_training_listeners": 154
+        },
+        {
+          "rank": 4,
+          "recording_id": "595d6275-49b9-4897-a1a3-c199ec89fde1",
+          "title": "Just for me",
+          "artists": [
+            "PinkPantheress"
+          ],
+          "relation": "same",
+          "score": 0.39695126929003344,
+          "shared_training_listeners": 151
+        },
+        {
+          "rank": 5,
+          "recording_id": "1ff1a528-dd36-4ec7-97bf-f7dd4677d2f3",
+          "title": "Last valentines",
+          "artists": [
+            "PinkPantheress"
+          ],
+          "relation": "same",
+          "score": 0.38751478267471934,
+          "shared_training_listeners": 124
+        },
+        {
+          "rank": 6,
+          "recording_id": "91fe0e2b-c6d9-4196-8011-8a397e93b46a",
+          "title": "Tonight",
+          "artists": [
+            "PinkPantheress"
+          ],
+          "relation": "same",
+          "score": 0.35774041031801396,
+          "shared_training_listeners": 196
+        },
+        {
+          "rank": 7,
+          "recording_id": "54100470-534b-48ec-a7a7-ea46f20abadc",
+          "title": "Attracted to You",
+          "artists": [
+            "PinkPantheress"
+          ],
+          "relation": "same",
+          "score": 0.3537417814001295,
+          "shared_training_listeners": 128
+        },
+        {
+          "rank": 8,
+          "recording_id": "7958233b-e043-4c42-8379-416d450cc24f",
+          "title": "Girl Like Me",
+          "artists": [
+            "PinkPantheress"
+          ],
+          "relation": "same",
+          "score": 0.3445082731781421,
+          "shared_training_listeners": 197
+        },
+        {
+          "rank": 9,
+          "recording_id": "8e92bd2d-d78b-47e8-bed1-155fda8befbe",
+          "title": "Illegal",
+          "artists": [
+            "PinkPantheress"
+          ],
+          "relation": "same",
+          "score": 0.34243400828880716,
+          "shared_training_listeners": 211
+        },
+        {
+          "rank": 10,
+          "recording_id": "7f6d7bde-49af-4518-9037-58b688afd24b",
+          "title": "Stars",
+          "artists": [
+            "PinkPantheress"
+          ],
+          "relation": "same",
+          "score": 0.33893240894523063,
+          "shared_training_listeners": 164
+        }
+      ],
+      "first_cross_artist_at_depth": [
+        {
+          "rank": 33,
+          "recording_id": "93e4875c-8a06-4b7d-96cb-8cb27f142c7d",
+          "title": "Von dutch",
+          "artists": [
+            "Charli xcx"
+          ],
+          "relation": "cross",
+          "score": 0.19594568768173684,
+          "shared_training_listeners": 132
+        },
+        {
+          "rank": 36,
+          "recording_id": "37907edc-06c1-4d08-b2ef-7e5221986f91",
+          "title": "Fame Is a Gun",
+          "artists": [
+            "Addison Rae"
+          ],
+          "relation": "cross",
+          "score": 0.18541656253349614,
+          "shared_training_listeners": 117
+        },
+        {
+          "rank": 37,
+          "recording_id": "b503cb6f-ef3b-4e5e-8237-37f22810f484",
+          "title": "the perfect pair",
+          "artists": [
+            "beabadoobee"
+          ],
+          "relation": "cross",
+          "score": 0.18218794573116712,
+          "shared_training_listeners": 109
+        },
+        {
+          "rank": 38,
+          "recording_id": "9e687f51-1fa6-4374-b9e0-2e3df630bcd5",
+          "title": "360",
+          "artists": [
+            "Charli xcx"
+          ],
+          "relation": "cross",
+          "score": 0.18025024881064136,
+          "shared_training_listeners": 133
+        },
+        {
+          "rank": 39,
+          "recording_id": "d871b5ab-0a48-4b93-95d7-be3e6a599248",
+          "title": "Headlock",
+          "artists": [
+            "Imogen Heap"
+          ],
+          "relation": "cross",
+          "score": 0.17948221241251833,
+          "shared_training_listeners": 118
+        }
+      ],
+      "first_catalog_constrained_cross_artist": [
+        {
+          "rank": 33,
+          "recording_id": "93e4875c-8a06-4b7d-96cb-8cb27f142c7d",
+          "title": "Von dutch",
+          "artists": [
+            "Charli xcx"
+          ],
+          "relation": "cross",
+          "score": 0.19594568768173684,
+          "shared_training_listeners": 132
+        },
+        {
+          "rank": 36,
+          "recording_id": "37907edc-06c1-4d08-b2ef-7e5221986f91",
+          "title": "Fame Is a Gun",
+          "artists": [
+            "Addison Rae"
+          ],
+          "relation": "cross",
+          "score": 0.18541656253349614,
+          "shared_training_listeners": 117
+        },
+        {
+          "rank": 37,
+          "recording_id": "b503cb6f-ef3b-4e5e-8237-37f22810f484",
+          "title": "the perfect pair",
+          "artists": [
+            "beabadoobee"
+          ],
+          "relation": "cross",
+          "score": 0.18218794573116712,
+          "shared_training_listeners": 109
+        },
+        {
+          "rank": 38,
+          "recording_id": "9e687f51-1fa6-4374-b9e0-2e3df630bcd5",
+          "title": "360",
+          "artists": [
+            "Charli xcx"
+          ],
+          "relation": "cross",
+          "score": 0.18025024881064136,
+          "shared_training_listeners": 133
+        },
+        {
+          "rank": 39,
+          "recording_id": "d871b5ab-0a48-4b93-95d7-be3e6a599248",
+          "title": "Headlock",
+          "artists": [
+            "Imogen Heap"
+          ],
+          "relation": "cross",
+          "score": 0.17948221241251833,
+          "shared_training_listeners": 118
+        }
+      ]
+    },
+    "ff554e54-309b-40db-b564-0837b78d8516": {
+      "title": "Raindance",
+      "artists": [
+        "Dave",
+        "Tems"
+      ],
+      "global_top_10": [
+        {
+          "rank": 1,
+          "recording_id": "58320a3a-43f3-4188-826a-a762ca7f04f1",
+          "title": "So Easy (to Fall in Love)",
+          "artists": [
+            "Olivia Dean"
+          ],
+          "relation": "cross",
+          "score": 0.22645509250877338,
+          "shared_training_listeners": 163
+        },
+        {
+          "rank": 2,
+          "recording_id": "a04cf8cc-43bb-402c-ad30-d4d904fafef4",
+          "title": "E85",
+          "artists": [
+            "Don Toliver"
+          ],
+          "relation": "cross",
+          "score": 0.2233547630260229,
+          "shared_training_listeners": 116
+        },
+        {
+          "rank": 3,
+          "recording_id": "cba278b0-f241-41ee-bf7c-6c20c3e69571",
+          "title": "Man I Need",
+          "artists": [
+            "Olivia Dean"
+          ],
+          "relation": "cross",
+          "score": 0.21902090611495026,
+          "shared_training_listeners": 160
+        },
+        {
+          "rank": 4,
+          "recording_id": "545779be-3333-465d-998b-f2d0e9418582",
+          "title": "White Keys",
+          "artists": [
+            "Dominic Fike"
+          ],
+          "relation": "cross",
+          "score": 0.21360936615523735,
+          "shared_training_listeners": 105
+        },
+        {
+          "rank": 5,
+          "recording_id": "5b2e8994-f2cb-48c3-b5d3-e7d4351f7a9e",
+          "title": "Babydoll",
+          "artists": [
+            "Dominic Fike"
+          ],
+          "relation": "cross",
+          "score": 0.20346975182082225,
+          "shared_training_listeners": 166
+        },
+        {
+          "rank": 6,
+          "recording_id": "9ea37476-fc29-4f78-802a-0b8ef1f4649b",
+          "title": "Folded",
+          "artists": [
+            "Kehlani"
+          ],
+          "relation": "cross",
+          "score": 0.2019679240103413,
+          "shared_training_listeners": 107
+        },
+        {
+          "rank": 7,
+          "recording_id": "ec0a778c-979a-453b-ad2c-87169f497dca",
+          "title": "What You Saying",
+          "artists": [
+            "Lil Uzi Vert"
+          ],
+          "relation": "cross",
+          "score": 0.2006429678150536,
+          "shared_training_listeners": 91
+        },
+        {
+          "rank": 8,
+          "recording_id": "5b1c893a-16da-4e3d-b9b7-6cc57afc360c",
+          "title": "Dracula",
+          "artists": [
+            "Tame Impala"
+          ],
+          "relation": "cross",
+          "score": 0.1954894701269157,
+          "shared_training_listeners": 190
+        },
+        {
+          "rank": 9,
+          "recording_id": "74f3b043-c0b4-4590-8c10-bfc4e3a06fef",
+          "title": "End of Beginning",
+          "artists": [
+            "Djo"
+          ],
+          "relation": "cross",
+          "score": 0.19437949190214085,
+          "shared_training_listeners": 174
+        },
+        {
+          "rank": 10,
+          "recording_id": "8493b88b-faf1-4735-b329-2366ad52b955",
+          "title": "WHERE IS MY HUSBAND!",
+          "artists": [
+            "RAYE"
+          ],
+          "relation": "cross",
+          "score": 0.19187259661207204,
+          "shared_training_listeners": 153
+        }
+      ],
+      "first_cross_artist_at_depth": [
+        {
+          "rank": 1,
+          "recording_id": "58320a3a-43f3-4188-826a-a762ca7f04f1",
+          "title": "So Easy (to Fall in Love)",
+          "artists": [
+            "Olivia Dean"
+          ],
+          "relation": "cross",
+          "score": 0.22645509250877338,
+          "shared_training_listeners": 163
+        },
+        {
+          "rank": 2,
+          "recording_id": "a04cf8cc-43bb-402c-ad30-d4d904fafef4",
+          "title": "E85",
+          "artists": [
+            "Don Toliver"
+          ],
+          "relation": "cross",
+          "score": 0.2233547630260229,
+          "shared_training_listeners": 116
+        },
+        {
+          "rank": 3,
+          "recording_id": "cba278b0-f241-41ee-bf7c-6c20c3e69571",
+          "title": "Man I Need",
+          "artists": [
+            "Olivia Dean"
+          ],
+          "relation": "cross",
+          "score": 0.21902090611495026,
+          "shared_training_listeners": 160
+        },
+        {
+          "rank": 4,
+          "recording_id": "545779be-3333-465d-998b-f2d0e9418582",
+          "title": "White Keys",
+          "artists": [
+            "Dominic Fike"
+          ],
+          "relation": "cross",
+          "score": 0.21360936615523735,
+          "shared_training_listeners": 105
+        },
+        {
+          "rank": 5,
+          "recording_id": "5b2e8994-f2cb-48c3-b5d3-e7d4351f7a9e",
+          "title": "Babydoll",
+          "artists": [
+            "Dominic Fike"
+          ],
+          "relation": "cross",
+          "score": 0.20346975182082225,
+          "shared_training_listeners": 166
+        }
+      ],
+      "first_catalog_constrained_cross_artist": [
+        {
+          "rank": 1,
+          "recording_id": "58320a3a-43f3-4188-826a-a762ca7f04f1",
+          "title": "So Easy (to Fall in Love)",
+          "artists": [
+            "Olivia Dean"
+          ],
+          "relation": "cross",
+          "score": 0.22645509250877338,
+          "shared_training_listeners": 163
+        },
+        {
+          "rank": 2,
+          "recording_id": "a04cf8cc-43bb-402c-ad30-d4d904fafef4",
+          "title": "E85",
+          "artists": [
+            "Don Toliver"
+          ],
+          "relation": "cross",
+          "score": 0.2233547630260229,
+          "shared_training_listeners": 116
+        },
+        {
+          "rank": 3,
+          "recording_id": "cba278b0-f241-41ee-bf7c-6c20c3e69571",
+          "title": "Man I Need",
+          "artists": [
+            "Olivia Dean"
+          ],
+          "relation": "cross",
+          "score": 0.21902090611495026,
+          "shared_training_listeners": 160
+        },
+        {
+          "rank": 4,
+          "recording_id": "545779be-3333-465d-998b-f2d0e9418582",
+          "title": "White Keys",
+          "artists": [
+            "Dominic Fike"
+          ],
+          "relation": "cross",
+          "score": 0.21360936615523735,
+          "shared_training_listeners": 105
+        },
+        {
+          "rank": 5,
+          "recording_id": "5b2e8994-f2cb-48c3-b5d3-e7d4351f7a9e",
+          "title": "Babydoll",
+          "artists": [
+            "Dominic Fike"
+          ],
+          "relation": "cross",
+          "score": 0.20346975182082225,
+          "shared_training_listeners": 166
+        }
+      ]
+    }
+  },
+  "sample_cohorts": {
+    "support_band": {
+      "high": {
+        "seeds": 84,
+        "slots": 708,
+        "same": 504,
+        "cross": 204,
+        "unknown": 0,
+        "same_artist_rate": 0.711864406779661,
+        "cross_artist_rate": 0.288135593220339,
+        "same_artist_rate_known": 0.711864406779661,
+        "cross_artist_rate_known": 0.288135593220339,
+        "primary_artist_diversity": 0.3601694915254237,
+        "empty": 1,
+        "short": 29,
+        "majority_same_artist_lists": 59,
+        "all_same_artist_lists": 43,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 549,
+        "unique_primary_artists": 151,
+        "serving_catalog_coverage": 0.10029229082937523
+      },
+      "low": {
+        "seeds": 78,
+        "slots": 542,
+        "same": 414,
+        "cross": 128,
+        "unknown": 0,
+        "same_artist_rate": 0.7638376383763837,
+        "cross_artist_rate": 0.23616236162361623,
+        "same_artist_rate_known": 0.7638376383763837,
+        "cross_artist_rate_known": 0.23616236162361623,
+        "primary_artist_diversity": 0.3247232472324723,
+        "empty": 0,
+        "short": 54,
+        "majority_same_artist_lists": 52,
+        "all_same_artist_lists": 42,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 443,
+        "unique_primary_artists": 122,
+        "serving_catalog_coverage": 0.08092802338326635
+      },
+      "medium": {
+        "seeds": 78,
+        "slots": 635,
+        "same": 478,
+        "cross": 157,
+        "unknown": 0,
+        "same_artist_rate": 0.752755905511811,
+        "cross_artist_rate": 0.247244094488189,
+        "same_artist_rate_known": 0.752755905511811,
+        "cross_artist_rate_known": 0.247244094488189,
+        "primary_artist_diversity": 0.31811023622047246,
+        "empty": 0,
+        "short": 40,
+        "majority_same_artist_lists": 54,
+        "all_same_artist_lists": 45,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 560,
+        "unique_primary_artists": 131,
+        "serving_catalog_coverage": 0.10230179028132992
+      }
+    },
+    "discography_band": {
+      "high": {
+        "seeds": 80,
+        "slots": 733,
+        "same": 696,
+        "cross": 37,
+        "unknown": 0,
+        "same_artist_rate": 0.9495225102319236,
+        "cross_artist_rate": 0.0504774897680764,
+        "same_artist_rate_known": 0.9495225102319236,
+        "cross_artist_rate_known": 0.0504774897680764,
+        "primary_artist_diversity": 0.15006821282401092,
+        "empty": 0,
+        "short": 21,
+        "majority_same_artist_lists": 76,
+        "all_same_artist_lists": 69,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 590,
+        "unique_primary_artists": 57,
+        "serving_catalog_coverage": 0.10778224333211546
+      },
+      "low": {
+        "seeds": 80,
+        "slots": 527,
+        "same": 158,
+        "cross": 369,
+        "unknown": 0,
+        "same_artist_rate": 0.2998102466793169,
+        "cross_artist_rate": 0.7001897533206831,
+        "same_artist_rate_known": 0.2998102466793169,
+        "cross_artist_rate_known": 0.7001897533206831,
+        "primary_artist_diversity": 0.698292220113852,
+        "empty": 1,
+        "short": 56,
+        "majority_same_artist_lists": 17,
+        "all_same_artist_lists": 7,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 423,
+        "unique_primary_artists": 247,
+        "serving_catalog_coverage": 0.077274388016076
+      },
+      "medium": {
+        "seeds": 80,
+        "slots": 625,
+        "same": 542,
+        "cross": 83,
+        "unknown": 0,
+        "same_artist_rate": 0.8672,
+        "cross_artist_rate": 0.1328,
+        "same_artist_rate_known": 0.8672,
+        "cross_artist_rate_known": 0.1328,
+        "primary_artist_diversity": 0.248,
+        "empty": 0,
+        "short": 46,
+        "majority_same_artist_lists": 72,
+        "all_same_artist_lists": 54,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 535,
+        "unique_primary_artists": 108,
+        "serving_catalog_coverage": 0.09773474607234198
+      }
+    },
+    "credits_band": {
+      "multi": {
+        "seeds": 120,
+        "slots": 953,
+        "same": 712,
+        "cross": 241,
+        "unknown": 0,
+        "same_artist_rate": 0.7471143756558237,
+        "cross_artist_rate": 0.2528856243441763,
+        "same_artist_rate_known": 0.7471143756558237,
+        "cross_artist_rate_known": 0.2528856243441763,
+        "primary_artist_diversity": 0.35991605456453307,
+        "empty": 0,
+        "short": 59,
+        "majority_same_artist_lists": 90,
+        "all_same_artist_lists": 65,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 776,
+        "unique_primary_artists": 211,
+        "serving_catalog_coverage": 0.14176105224698576
+      },
+      "single": {
+        "seeds": 120,
+        "slots": 932,
+        "same": 684,
+        "cross": 248,
+        "unknown": 0,
+        "same_artist_rate": 0.7339055793991416,
+        "cross_artist_rate": 0.26609442060085836,
+        "same_artist_rate_known": 0.7339055793991416,
+        "cross_artist_rate_known": 0.26609442060085836,
+        "primary_artist_diversity": 0.3111587982832618,
+        "empty": 1,
+        "short": 64,
+        "majority_same_artist_lists": 75,
+        "all_same_artist_lists": 65,
+        "duplicate_recording_slots": 0,
+        "duplicate_canonical_slots": 0,
+        "seed_slots": 0,
+        "unique_recordings": 833,
+        "unique_primary_artists": 210,
+        "serving_catalog_coverage": 0.15217391304347827
+      }
+    }
+  },
+  "sampled_co_listening": {
+    "same": {
+      "top_10_edges": 1396,
+      "shared_listeners": {
+        "min": 3.0,
+        "median": 27.0,
+        "p95": 223.0,
+        "max": 551.0
+      },
+      "model_score": {
+        "min": 0.006225585071661225,
+        "median": 0.1821583438995544,
+        "p95": 0.4998947422462451,
+        "max": 0.7423730059834392
+      },
+      "candidate_support": {
+        "min": 5.0,
+        "median": 67.0,
+        "p95": 547.75,
+        "max": 1622.0
+      },
+      "eligible_edges": 6859
+    },
+    "cross": {
+      "top_10_edges": 489,
+      "shared_listeners": {
+        "min": 3.0,
+        "median": 31.0,
+        "p95": 269.19999999999993,
+        "max": 544.0
+      },
+      "model_score": {
+        "min": 0.002197755999478357,
+        "median": 0.1402524663904258,
+        "p95": 0.321836730944524,
+        "max": 0.6777521854364267
+      },
+      "candidate_support": {
+        "min": 5.0,
+        "median": 149.0,
+        "p95": 1170.0,
+        "max": 1911.0
+      },
+      "eligible_edges": 430878
+    },
+    "unknown": {
+      "top_10_edges": 510,
+      "shared_listeners": {
+        "min": 3.0,
+        "median": 11.0,
+        "p95": 156.0,
+        "max": 272.0
+      },
+      "model_score": {
+        "min": 0.003560212653017836,
+        "median": 0.09100125054379612,
+        "p95": 0.3972054097161465,
+        "max": 0.7009447854145704
+      },
+      "candidate_support": {
+        "min": 5.0,
+        "median": 26.0,
+        "p95": 330.1999999999998,
+        "max": 749.0
+      },
+      "eligible_edges": 4255320
+    }
+  },
+  "sampled_depths": {
+    "10": {
+      "global_first": {
+        "composition": {
+          "seeds": 240,
+          "slots": 2395,
+          "same": 1396,
+          "cross": 489,
+          "unknown": 510,
+          "same_artist_rate": 0.5828810020876827,
+          "cross_artist_rate": 0.20417536534446765,
+          "same_artist_rate_known": 0.7405835543766578,
+          "cross_artist_rate_known": 0.25941644562334215,
+          "primary_artist_diversity": 0.3358090185676393,
+          "empty": 0,
+          "short": 1,
+          "majority_same_artist_lists": 131,
+          "all_same_artist_lists": 73,
+          "duplicate_recording_slots": 0,
+          "duplicate_canonical_slots": 0,
+          "seed_slots": 0,
+          "unique_recordings": 1946,
+          "unique_primary_artists": 334,
+          "serving_catalog_coverage": 0.2676287906466935
+        },
+        "cross_candidates": {
+          "min": 0.0,
+          "median": 0.0,
+          "p95": 8.0,
+          "max": 10.0
+        },
+        "seeds_with_at_least_5_cross": 53,
+        "seeds_with_at_least_10_cross": 4,
+        "best_cross_score_over_global_top_score": {
+          "min": 0.25116343309577005,
+          "median": 0.8267600529773151,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "best_cross_rank": {
+          "min": 1.0,
+          "median": 3.0,
+          "p95": 9.0,
+          "max": 10.0
+        }
+      },
+      "catalog_constrained": {
+        "composition": {
+          "seeds": 240,
+          "slots": 2394,
+          "same": 1582,
+          "cross": 812,
+          "unknown": 0,
+          "same_artist_rate": 0.6608187134502924,
+          "cross_artist_rate": 0.3391812865497076,
+          "same_artist_rate_known": 0.6608187134502924,
+          "cross_artist_rate_known": 0.3391812865497076,
+          "primary_artist_diversity": 0.35421888053467,
+          "empty": 0,
+          "short": 1,
+          "majority_same_artist_lists": 150,
+          "all_same_artist_lists": 108,
+          "duplicate_recording_slots": 0,
+          "duplicate_canonical_slots": 0,
+          "seed_slots": 0,
+          "unique_recordings": 1733,
+          "unique_primary_artists": 394,
+          "serving_catalog_coverage": 0.3165875045670442
+        },
+        "cross_candidates": {
+          "min": 0.0,
+          "median": 1.0,
+          "p95": 10.0,
+          "max": 10.0
+        },
+        "seeds_with_at_least_5_cross": 89,
+        "seeds_with_at_least_10_cross": 24,
+        "best_cross_score_over_global_top_score": {
+          "min": 0.03328599914711402,
+          "median": 0.7539832617381721,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "best_cross_rank": {
+          "min": 1.0,
+          "median": 3.0,
+          "p95": 10.0,
+          "max": 10.0
+        }
+      }
+    },
+    "50": {
+      "global_first": {
+        "composition": {
+          "seeds": 240,
+          "slots": 11955,
+          "same": 3685,
+          "cross": 4016,
+          "unknown": 4254,
+          "same_artist_rate": 0.3082392304475115,
+          "cross_artist_rate": 0.3359263906315349,
+          "same_artist_rate_known": 0.4785092845085054,
+          "cross_artist_rate_known": 0.5214907154914946,
+          "primary_artist_diversity": 0.2960654460459681,
+          "empty": 0,
+          "short": 1,
+          "majority_same_artist_lists": 57,
+          "all_same_artist_lists": 1,
+          "duplicate_recording_slots": 0,
+          "duplicate_canonical_slots": 0,
+          "seed_slots": 0,
+          "unique_recordings": 6627,
+          "unique_primary_artists": 535,
+          "serving_catalog_coverage": 0.6008403361344538
+        },
+        "cross_candidates": {
+          "min": 0.0,
+          "median": 16.0,
+          "p95": 41.0,
+          "max": 48.0
+        },
+        "seeds_with_at_least_5_cross": 177,
+        "seeds_with_at_least_10_cross": 156,
+        "best_cross_score_over_global_top_score": {
+          "min": 0.03328599914711402,
+          "median": 0.6014279749293323,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "best_cross_rank": {
+          "min": 1.0,
+          "median": 9.5,
+          "p95": 43.0,
+          "max": 50.0
+        }
+      },
+      "catalog_constrained": {
+        "composition": {
+          "seeds": 240,
+          "slots": 11836,
+          "same": 4165,
+          "cross": 7671,
+          "unknown": 0,
+          "same_artist_rate": 0.351892531260561,
+          "cross_artist_rate": 0.648107468739439,
+          "same_artist_rate_known": 0.351892531260561,
+          "cross_artist_rate_known": 0.648107468739439,
+          "primary_artist_diversity": 0.3072828658330517,
+          "empty": 0,
+          "short": 8,
+          "majority_same_artist_lists": 73,
+          "all_same_artist_lists": 16,
+          "duplicate_recording_slots": 0,
+          "duplicate_canonical_slots": 0,
+          "seed_slots": 0,
+          "unique_recordings": 3894,
+          "unique_primary_artists": 596,
+          "serving_catalog_coverage": 0.711362805991962
+        },
+        "cross_candidates": {
+          "min": 0.0,
+          "median": 36.5,
+          "p95": 50.0,
+          "max": 50.0
+        },
+        "seeds_with_at_least_5_cross": 220,
+        "seeds_with_at_least_10_cross": 210,
+        "best_cross_score_over_global_top_score": {
+          "min": 0.03328599914711402,
+          "median": 0.570287827268088,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "best_cross_rank": {
+          "min": 1.0,
+          "median": 6.5,
+          "p95": 31.0,
+          "max": 50.0
+        }
+      }
+    },
+    "100": {
+      "global_first": {
+        "composition": {
+          "seeds": 240,
+          "slots": 23827,
+          "same": 4636,
+          "cross": 9262,
+          "unknown": 9929,
+          "same_artist_rate": 0.1945691862173165,
+          "cross_artist_rate": 0.38871868048852143,
+          "same_artist_rate_known": 0.3335731759965463,
+          "cross_artist_rate_known": 0.6664268240034538,
+          "primary_artist_diversity": 0.29716505972082313,
+          "empty": 0,
+          "short": 4,
+          "majority_same_artist_lists": 23,
+          "all_same_artist_lists": 0,
+          "duplicate_recording_slots": 0,
+          "duplicate_canonical_slots": 0,
+          "seed_slots": 0,
+          "unique_recordings": 10564,
+          "unique_primary_artists": 593,
+          "serving_catalog_coverage": 0.7159298502009499
+        },
+        "cross_candidates": {
+          "min": 0.0,
+          "median": 37.0,
+          "p95": 80.04999999999998,
+          "max": 92.0
+        },
+        "seeds_with_at_least_5_cross": 221,
+        "seeds_with_at_least_10_cross": 207,
+        "best_cross_score_over_global_top_score": {
+          "min": 0.03328599914711402,
+          "median": 0.5552229012474871,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "best_cross_rank": {
+          "min": 1.0,
+          "median": 12.0,
+          "p95": 68.04999999999998,
+          "max": 99.0
+        }
+      },
+      "catalog_constrained": {
+        "composition": {
+          "seeds": 240,
+          "slots": 23213,
+          "same": 5073,
+          "cross": 18140,
+          "unknown": 0,
+          "same_artist_rate": 0.21854133459699307,
+          "cross_artist_rate": 0.7814586654030069,
+          "same_artist_rate_known": 0.21854133459699307,
+          "cross_artist_rate_known": 0.7814586654030069,
+          "primary_artist_diversity": 0.3037091285055788,
+          "empty": 0,
+          "short": 16,
+          "majority_same_artist_lists": 30,
+          "all_same_artist_lists": 0,
+          "duplicate_recording_slots": 0,
+          "duplicate_canonical_slots": 0,
+          "seed_slots": 0,
+          "unique_recordings": 4478,
+          "unique_primary_artists": 635,
+          "serving_catalog_coverage": 0.8180489587139204
+        },
+        "cross_candidates": {
+          "min": 4.0,
+          "median": 82.5,
+          "p95": 100.0,
+          "max": 100.0
+        },
+        "seeds_with_at_least_5_cross": 239,
+        "seeds_with_at_least_10_cross": 239,
+        "best_cross_score_over_global_top_score": {
+          "min": 0.03328599914711402,
+          "median": 0.5512283403828961,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "best_cross_rank": {
+          "min": 1.0,
+          "median": 9.0,
+          "p95": 56.0,
+          "max": 77.0
+        }
+      }
+    },
+    "200": {
+      "global_first": {
+        "composition": {
+          "seeds": 240,
+          "slots": 47063,
+          "same": 5287,
+          "cross": 19581,
+          "unknown": 22195,
+          "same_artist_rate": 0.11233877993328092,
+          "cross_artist_rate": 0.4160593247349298,
+          "same_artist_rate_known": 0.2126025414186907,
+          "cross_artist_rate_known": 0.7873974585813093,
+          "primary_artist_diversity": 0.2849042946758887,
+          "empty": 0,
+          "short": 10,
+          "majority_same_artist_lists": 0,
+          "all_same_artist_lists": 0,
+          "duplicate_recording_slots": 0,
+          "duplicate_canonical_slots": 0,
+          "seed_slots": 0,
+          "unique_recordings": 16307,
+          "unique_primary_artists": 625,
+          "serving_catalog_coverage": 0.8076360979174279
+        },
+        "cross_candidates": {
+          "min": 3.0,
+          "median": 82.0,
+          "p95": 150.0,
+          "max": 168.0
+        },
+        "seeds_with_at_least_5_cross": 238,
+        "seeds_with_at_least_10_cross": 231,
+        "best_cross_score_over_global_top_score": {
+          "min": 0.03328599914711402,
+          "median": 0.5512283403828961,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "best_cross_rank": {
+          "min": 1.0,
+          "median": 12.0,
+          "p95": 84.04999999999998,
+          "max": 188.0
+        }
+      },
+      "catalog_constrained": {
+        "composition": {
+          "seeds": 240,
+          "slots": 44815,
+          "same": 5704,
+          "cross": 39111,
+          "unknown": 0,
+          "same_artist_rate": 0.12727881289746737,
+          "cross_artist_rate": 0.8727211871025327,
+          "same_artist_rate_known": 0.12727881289746737,
+          "cross_artist_rate_known": 0.8727211871025327,
+          "primary_artist_diversity": 0.28307486332701104,
+          "empty": 0,
+          "short": 29,
+          "majority_same_artist_lists": 0,
+          "all_same_artist_lists": 0,
+          "duplicate_recording_slots": 0,
+          "duplicate_canonical_slots": 0,
+          "seed_slots": 0,
+          "unique_recordings": 4877,
+          "unique_primary_artists": 654,
+          "serving_catalog_coverage": 0.8909389842893679
+        },
+        "cross_candidates": {
+          "min": 4.0,
+          "median": 177.0,
+          "p95": 200.0,
+          "max": 200.0
+        },
+        "seeds_with_at_least_5_cross": 239,
+        "seeds_with_at_least_10_cross": 239,
+        "best_cross_score_over_global_top_score": {
+          "min": 0.03328599914711402,
+          "median": 0.5512283403828961,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "best_cross_rank": {
+          "min": 1.0,
+          "median": 9.0,
+          "p95": 56.0,
+          "max": 77.0
+        }
+      }
+    },
+    "500": {
+      "global_first": {
+        "composition": {
+          "seeds": 240,
+          "slots": 112780,
+          "same": 5926,
+          "cross": 45706,
+          "unknown": 61148,
+          "same_artist_rate": 0.052544777442809006,
+          "cross_artist_rate": 0.4052668912927824,
+          "same_artist_rate_known": 0.11477378370003098,
+          "cross_artist_rate_known": 0.885226216299969,
+          "primary_artist_diversity": 0.26609466997211034,
+          "empty": 0,
+          "short": 29,
+          "majority_same_artist_lists": 0,
+          "all_same_artist_lists": 0,
+          "duplicate_recording_slots": 0,
+          "duplicate_canonical_slots": 0,
+          "seed_slots": 0,
+          "unique_recordings": 27870,
+          "unique_primary_artists": 644,
+          "serving_catalog_coverage": 0.8872853489221776
+        },
+        "cross_candidates": {
+          "min": 4.0,
+          "median": 190.5,
+          "p95": 328.04999999999995,
+          "max": 364.0
+        },
+        "seeds_with_at_least_5_cross": 239,
+        "seeds_with_at_least_10_cross": 238,
+        "best_cross_score_over_global_top_score": {
+          "min": 0.03328599914711402,
+          "median": 0.5512283403828961,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "best_cross_rank": {
+          "min": 1.0,
+          "median": 12.0,
+          "p95": 84.04999999999998,
+          "max": 188.0
+        }
+      },
+      "catalog_constrained": {
+        "composition": {
+          "seeds": 240,
+          "slots": 103935,
+          "same": 6333,
+          "cross": 97602,
+          "unknown": 0,
+          "same_artist_rate": 0.060932313465146486,
+          "cross_artist_rate": 0.9390676865348535,
+          "same_artist_rate_known": 0.060932313465146486,
+          "cross_artist_rate_known": 0.9390676865348535,
+          "primary_artist_diversity": 0.24932890749025832,
+          "empty": 0,
+          "short": 59,
+          "majority_same_artist_lists": 0,
+          "all_same_artist_lists": 0,
+          "duplicate_recording_slots": 0,
+          "duplicate_canonical_slots": 0,
+          "seed_slots": 0,
+          "unique_recordings": 5195,
+          "unique_primary_artists": 677,
+          "serving_catalog_coverage": 0.9490317866276946
+        },
+        "cross_candidates": {
+          "min": 4.0,
+          "median": 459.5,
+          "p95": 500.0,
+          "max": 500.0
+        },
+        "seeds_with_at_least_5_cross": 239,
+        "seeds_with_at_least_10_cross": 239,
+        "best_cross_score_over_global_top_score": {
+          "min": 0.03328599914711402,
+          "median": 0.5512283403828961,
+          "p95": 1.0,
+          "max": 1.0
+        },
+        "best_cross_rank": {
+          "min": 1.0,
+          "median": 9.0,
+          "p95": 56.0,
+          "max": 77.0
+        }
+      }
+    }
+  },
+  "sampled_unshrunk_top_10": {
+    "seeds": 240,
+    "slots": 2395,
+    "same": 1288,
+    "cross": 318,
+    "unknown": 789,
+    "same_artist_rate": 0.5377870563674322,
+    "cross_artist_rate": 0.13277661795407097,
+    "same_artist_rate_known": 0.8019925280199253,
+    "cross_artist_rate_known": 0.1980074719800747,
+    "primary_artist_diversity": 0.3125778331257783,
+    "empty": 0,
+    "short": 1,
+    "majority_same_artist_lists": 122,
+    "all_same_artist_lists": 57,
+    "duplicate_recording_slots": 0,
+    "duplicate_canonical_slots": 0,
+    "seed_slots": 0,
+    "unique_recordings": 2044,
+    "unique_primary_artists": 296,
+    "serving_catalog_coverage": 0.2382170259408111
+  },
+  "relevance": {
+    "5": {
+      "queries": 912,
+      "distinct_seeds": 613,
+      "all_scorable_queries": 7848,
+      "model": {
+        "ndcg": 0.2889786912025574,
+        "recall": 0.036657579296370396,
+        "precision": 0.27521929824561364
+      },
+      "api_original_ranks": {
+        "ndcg": 0.25997814311268247,
+        "recall": 0.032857937969891164,
+        "precision": 0.24627192982456095
+      },
+      "api_compacted": {
+        "ndcg": 0.2631396526678405,
+        "recall": 0.032857937969891164,
+        "precision": 0.24627192982456095
+      },
+      "mean_per_query_target_fraction_in_serving_catalog": 0.24795596493255748
+    },
+    "10": {
+      "queries": 912,
+      "distinct_seeds": 613,
+      "all_scorable_queries": 7848,
+      "model": {
+        "ndcg": 0.26878663732880465,
+        "recall": 0.06010311799091121,
+        "precision": 0.2471491228070171
+      },
+      "api_original_ranks": {
+        "ndcg": 0.2370703325435385,
+        "recall": 0.05206348340671139,
+        "precision": 0.215021929824561
+      },
+      "api_compacted": {
+        "ndcg": 0.241207637555923,
+        "recall": 0.05206348340671139,
+        "precision": 0.215021929824561
+      },
+      "mean_per_query_target_fraction_in_serving_catalog": 0.24795596493255748
+    }
+  }
+}
