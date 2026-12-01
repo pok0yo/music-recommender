@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "status": "partial_verified_export_crosscheck",
+  "phase_one_commit": "b374d1f80f1bee0ed3b7b921a8b5fa1564d47e6f",
+  "dataset_version": "cohort-v2",
+  "model": "Stage 7 frozen lambda-50 item-CF",
+  "catalog": "pinned V3",
+  "configuration": {
+    "k": 10,
+    "census_seeds": 5474,
+    "stratified_sample_seeds": 240,
+    "verified_depth": 100,
+    "verified_strategy": "v3_constrained"
+  },
+  "validation": {
+    "queries": 910,
+    "target_denominator": "Original frozen model-eligible target set per query",
+    "split": "validation"
+  },
+  "parity": {
+    "training_rows": 5474,
+    "endpoint_cases": 10948,
+    "k": [
+      5,
+      10
+    ],
+    "method": "Real handler with pinned snapshot, without HTTP or PostgreSQL"
+  },
+  "legacy": {
+    "original_rank": {
+      "census": {
+        "seeds": 5474,
+        "slots": 46723,
+        "cross": 7948,
+        "cross_rate": 0.1701089399225221,
+        "primary_diversity": 0.24341330822079063,
+        "short": 2142,
+        "empty": 17,
+        "unique_recordings": 5403,
+        "unique_primary_artists": 693,
+        "catalog_reach": 0.9870295944464742
+      },
+      "validation": {
+        "metrics": {
+          "ndcg": 0.24660640822174762,
+          "recall": 0.05169443955975292,
+          "precision": 0.22813186813186745
+        },
+        "cross_relevance": {
+          "cross_artist_hits": 180,
+          "known_cross_artist_returned": 2093,
+          "requested_slots": 9100,
+          "per_known_cross_slot": 0.08600095556617296,
+          "per_requested_slot": 0.01978021978021978
+        }
+      },
+      "sample_seeds_with_five_cross": null
+    },
+    "compact": {
+      "census": {
+        "seeds": 5474,
+        "slots": 46723,
+        "cross": 7948,
+        "cross_rate": 0.1701089399225221,
+        "primary_diversity": 0.24341330822079063,
+        "short": 2142,
+        "empty": 17,
+        "unique_recordings": 5403,
+        "unique_primary_artists": 693,
+        "catalog_reach": 0.9870295944464742
+      },
+      "validation": {
+        "metrics": {
+          "ndcg": 0.2511050491744578,
+          "recall": 0.05169443955975292,
+          "precision": 0.22813186813186745
+        },
+        "cross_relevance": {
+          "cross_artist_hits": 180,
+          "known_cross_artist_returned": 2093,
+          "requested_slots": 9100,
+          "per_known_cross_slot": 0.08600095556617296,
+          "per_requested_slot": 0.01978021978021978
+        }
+      },
+      "sample_seeds_with_five_cross": null
+    }
+  },
+  "comparisons": {
+    "v3_constrained/100/expanded": {
+      "census": {
+        "seeds": 5474,
+        "slots": 54704,
+        "cross": 12050,
+        "cross_rate": 0.22027639660719509,
+        "primary_diversity": 0.25745832114653405,
+        "short": 9,
+        "empty": 0,
+        "unique_recordings": 5414,
+        "unique_primary_artists": 695,
+        "catalog_reach": 0.9890390938984289
+      },
+      "validation": {
+        "metrics": {
+          "ndcg": 0.26336389929610404,
+          "recall": 0.0545232414452498,
+          "precision": 0.24472527472527383
+        },
+        "cross_relevance": {
+          "cross_artist_hits": 244,
+          "known_cross_artist_returned": 2816,
+          "requested_slots": 9100,
+          "per_known_cross_slot": 0.08664772727272728,
+          "per_requested_slot": 0.026813186813186812
+        },
+        "ndcg_relative_delta": 0.048819608215561194
+      },
+      "sample_seeds_with_five_cross": 239,
+      "gates": {
+        "cross_gain": false,
+        "diversity_gain": false,
+        "validation_ndcg": true,
+        "sample_cross_supply": true,
+        "short_lists": true
+      }
+    },
+    "v3_constrained/100/exclude": {
+      "census": {
+        "seeds": 5474,
+        "slots": 54649,
+        "cross": 54649,
+        "cross_rate": 1,
+        "primary_diversity": 0.5122875075481711,
+        "short": 15,
+        "empty": 2,
+        "unique_recordings": 3859,
+        "unique_primary_artists": 684,
+        "catalog_reach": 0.7049689440993789
+      },
+      "validation": {
+        "metrics": {
+          "ndcg": 0.09746195754604733,
+          "recall": 0.011615949072954672,
+          "precision": 0.09131868131868115
+        },
+        "cross_relevance": {
+          "cross_artist_hits": 831,
+          "known_cross_artist_returned": 9100,
+          "requested_slots": 9100,
+          "per_known_cross_slot": 0.09131868131868132,
+          "per_requested_slot": 0.09131868131868132
+        },
+        "ndcg_relative_delta": -0.6118677905264476
+      },
+      "sample_seeds_with_five_cross": 239,
+      "gates": {
+        "cross_gain": true,
+        "diversity_gain": true,
+        "validation_ndcg": false,
+        "sample_cross_supply": true,
+        "short_lists": true
+      }
+    },
+    "v3_constrained/100/cap_primary_3": {
+      "census": {
+        "seeds": 5474,
+        "slots": 54680,
+        "cross": 38258,
+        "cross_rate": 0.6996708119970739,
+        "primary_diversity": 0.5658376005852231,
+        "short": 16,
+        "empty": 0,
+        "unique_recordings": 5152,
+        "unique_primary_artists": 695,
+        "catalog_reach": 0.9411764705882353
+      },
+      "validation": {
+        "metrics": {
+          "ndcg": 0.1911255036056272,
+          "recall": 0.029954806032199598,
+          "precision": 0.15175824175824143
+        },
+        "cross_relevance": {
+          "cross_artist_hits": 628,
+          "known_cross_artist_returned": 6626,
+          "requested_slots": 9100,
+          "per_known_cross_slot": 0.09477814669483851,
+          "per_requested_slot": 0.06901098901098901
+        },
+        "ndcg_relative_delta": -0.2388623636443058
+      },
+      "sample_seeds_with_five_cross": 239,
+      "gates": {
+        "cross_gain": true,
+        "diversity_gain": true,
+        "validation_ndcg": false,
+        "sample_cross_supply": true,
+        "short_lists": true
+      }
+    },
+    "v3_constrained/100/cap_all_3": {
+      "census": {
+        "seeds": 5474,
+        "slots": 54677,
+        "cross": 39485,
+        "cross_rate": 0.7221500813870548,
+        "primary_diversity": 0.5648627393602429,
+        "short": 17,
+        "empty": 0,
+        "unique_recordings": 5142,
+        "unique_primary_artists": 689,
+        "catalog_reach": 0.9393496529046401
+      },
+      "validation": {
+        "metrics": {
+          "ndcg": 0.19030575373423964,
+          "recall": 0.0296480150727556,
+          "precision": 0.15065934065934034
+        },
+        "cross_relevance": {
+          "cross_artist_hits": 632,
+          "known_cross_artist_returned": 6754,
+          "requested_slots": 9100,
+          "per_known_cross_slot": 0.09357417826473201,
+          "per_requested_slot": 0.06945054945054945
+        },
+        "ndcg_relative_delta": -0.24212693309076883
+      },
+      "sample_seeds_with_five_cross": 239,
+      "gates": {
+        "cross_gain": true,
+        "diversity_gain": true,
+        "validation_ndcg": false,
+        "sample_cross_supply": true,
+        "short_lists": true
+      }
+    },
+    "v3_constrained/100/cap_all_2_ratio_0.25": {
+      "census": {
+        "seeds": 5474,
+        "slots": 39913,
+        "cross": 29556,
+        "cross_rate": 0.7405106105780072,
+        "primary_diversity": 0.6793024829003081,
+        "short": 2352,
+        "empty": 1,
+        "unique_recordings": 4807,
+        "unique_primary_artists": 687,
+        "catalog_reach": 0.8781512605042017
+      },
+      "validation": {
+        "metrics": {
+          "ndcg": 0.16687732657971946,
+          "recall": 0.025083386640699295,
+          "precision": 0.12769230769230752
+        },
+        "cross_relevance": {
+          "cross_artist_hits": 649,
+          "known_cross_artist_returned": 6615,
+          "requested_slots": 9100,
+          "per_known_cross_slot": 0.09811035525321239,
+          "per_requested_slot": 0.07131868131868131
+        },
+        "ndcg_relative_delta": -0.3354282316171997
+      },
+      "sample_seeds_with_five_cross": 173,
+      "gates": {
+        "cross_gain": true,
+        "diversity_gain": true,
+        "validation_ndcg": false,
+        "sample_cross_supply": false,
+        "short_lists": true
+      }
+    },
+    "v3_constrained/100/exclude_cap_all_2_ratio_0.5": {
+      "census": {
+        "seeds": 5474,
+        "slots": 15558,
+        "cross": 15558,
+        "cross_rate": 1,
+        "primary_diversity": 0.7747782491322792,
+        "short": 4409,
+        "empty": 3072,
+        "unique_recordings": 2101,
+        "unique_primary_artists": 663,
+        "catalog_reach": 0.3838143953233467
+      },
+      "validation": {
+        "metrics": {
+          "ndcg": 0.07061301519872484,
+          "recall": 0.008691362616843112,
+          "precision": 0.0632967032967034
+        },
+        "cross_relevance": {
+          "cross_artist_hits": 576,
+          "known_cross_artist_returned": 5019,
+          "requested_slots": 9100,
+          "per_known_cross_slot": 0.11476389719067544,
+          "per_requested_slot": 0.0632967032967033
+        },
+        "ndcg_relative_delta": -0.7187909385698344
+      },
+      "sample_seeds_with_five_cross": 88,
+      "gates": {
+        "cross_gain": true,
+        "diversity_gain": true,
+        "validation_ndcg": false,
+        "sample_cross_supply": false,
+        "short_lists": false
+      }
+    }
+  },
+  "balanced_winner": null,
+  "balanced_selection_status": "incomplete_full_grid",
+  "experimental_export": {
+    "bytes": 10972562,
+    "sha256": "53727529f9a68d739d7e7f793a156553c4fcdc0f92da1c661aa0e3a400b979d4",
+    "schema": 1,
+    "depth": 100,
+    "strategy": "v3_constrained"
+  },
+  "unverified": [
+    "Full 176-configuration aggregate report",
+    "Paired bootstrap intervals and total eligible target counts",
+    "Complete score-floor and cap attrition counts",
+    "Cohort results and deepest original ranks",
+    "Selection latency and peak memory"
+  ]
+}
