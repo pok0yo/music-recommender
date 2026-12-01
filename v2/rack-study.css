@@ -30,6 +30,10 @@
 .rack-search input::placeholder { color:#4b6383; }
 .rack-search button { flex:none; display:grid; place-items:center; width:44px; height:44px; border:0; background:transparent; color:#29448b; border-radius:14px; }
 .rack-search svg { width:20px; height:20px; stroke:currentColor; stroke-width:1.6; }
+.rack-ranking { display:flex; align-items:center; flex-wrap:wrap; gap:6px 10px; margin:12px 0; font-size:12px; color:#173458; }
+.rack-ranking select { max-width:100%; min-height:36px; padding:4px 9px; border:1px solid #7186a4; border-radius:8px; color:#173458; background:#f2f7ff; font:inherit; }
+.rack-ranking [role="status"]:not(:empty) { flex-basis:100%; }
+.rack-ranking select:focus-visible { outline:2px solid #4966a9; outline-offset:2px; }
 .rack-readout { padding:28px 8px 24px; min-height:144px; overflow-wrap:anywhere; }
 .rack-eyebrow { margin:0 0 10px; color:#425d7f; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
 .rack-readout h2 { margin:0; color:#183b77; font-family:var(--rack-display); font-size:clamp(26px,2.2vw,32px); font-weight:600; line-height:1.2; letter-spacing:-.035em; }

@@ -6,6 +6,7 @@ import logging
 import os
 from pathlib import Path
 import time
+from typing import Annotated
 from uuid import UUID, uuid4
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
@@ -16,22 +17,27 @@ import psycopg
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend.catalog import Catalog
-from backend.schemas import CatalogResponse, ErrorResponse, Meta, RecommendationResponse
+from backend.ranking import Ranking, load_experiment
+from backend.schemas import CatalogResponse, ErrorResponse, Meta, RankedRecommendationResponse, RecommendationResponse
 from ml.serving_artifact import Artifact
 
 MODEL_SHA = "ac341968aef80dc9f5eb9459eea5e5ba119e9112c9b2dc38026dda00bc92f122"
 logger = logging.getLogger("music_api")
 
 
-def create_app(catalog=None, artifact=None, release=None, origins=(), rate_limit=60):
+def create_app(catalog=None, artifact=None, release=None, origins=(), rate_limit=60, *,
+               ranking_experiments=None, verified_model_digest=None):
     @asynccontextmanager
     async def lifespan(app):
         app.state.catalog, app.state.artifact, app.state.release = catalog, artifact, release
         app.state.catalog_verified = False
+        app.state.experimental_rankings = {}
+        artifact_digest = verified_model_digest
         try:
             if app.state.artifact is None:
+                artifact_digest = os.getenv("MODEL_MANIFEST_SHA256", MODEL_SHA)
                 app.state.artifact = Artifact(os.getenv("MODEL_DIRECTORY", "artifacts/stage-7-cf-v1"),
-                    os.getenv("MODEL_MANIFEST_SHA256", MODEL_SHA))
+                    artifact_digest)
             if app.state.release is None:
                 app.state.release = json.loads(Path(os.getenv("CATALOG_RELEASE", "data/processed/catalog-expansion-v2/release.json")).read_text(encoding="utf-8"))
             if app.state.catalog is None:
@@ -46,6 +52,14 @@ def create_app(catalog=None, artifact=None, release=None, origins=(), rate_limit
         except (OSError, ValueError, KeyError, psycopg.Error):
             app.state.catalog = None
             logger.error("release_load_failed")
+        if ranking_experiments and app.state.catalog is not None:
+            for mode, config in ranking_experiments.items():
+                try:
+                    app.state.catalog.check(full=True)
+                    app.state.experimental_rankings[mode] = load_experiment(
+                        mode, config, app.state.artifact, app.state.release, app.state.catalog, artifact_digest)
+                except (OSError, ValueError, KeyError, psycopg.Error):
+                    logger.warning("ranking_experiment_unavailable")
         yield
 
     app = FastAPI(title="Music discovery API", version="1.0.0", lifespan=lifespan,
@@ -85,6 +99,7 @@ def create_app(catalog=None, artifact=None, release=None, origins=(), rate_limit
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request, error):
         messages = {404: ("not_found", "Recording is outside this serving catalog."),
+            409: ("ranking_unavailable", "This recommendation mode is unavailable. Switch to Most Similar."),
             422: ("invalid_input", "Check the request parameters."),
             503: ("unavailable", "Music discovery is temporarily unavailable.")}
         code, message = messages.get(error.status_code, ("request_failed", "The request could not be completed."))
@@ -160,16 +175,29 @@ def create_app(catalog=None, artifact=None, release=None, origins=(), rate_limit
         parameters(request, ())
         return dict(results=with_availability(state.catalog.starters(), state), meta=meta(state))
 
-    @app.get("/v1/recommendations/{recording_id}", response_model=RecommendationResponse,
-        responses={404: {"model": ErrorResponse}})
+    @app.get("/v1/recommendations/{recording_id}",
+        response_model=RecommendationResponse | RankedRecommendationResponse,
+        responses={404: {"model": ErrorResponse}, 409: {"model": ErrorResponse,
+            "description": "The requested ranking is disabled or its candidates are unavailable."}})
     def recommend(recording_id: UUID, request: Request,
-            limit: int = Query(default=10, ge=1, le=10), state=Depends(ensure_ready)):
-        parameters(request, ("limit",))
+            limit: int = Query(default=10, ge=1, le=10), state=Depends(ensure_ready),
+            ranking: Annotated[Ranking, Query(description="Most Similar preserves legacy ranking. Other modes require an approved artifact.")] = "most_similar"):
+        parameters(request, ("limit", "ranking"))
+        projection = None
+        if ranking != "most_similar":
+            projection = state.experimental_rankings.get(ranking)
+            if projection is None:
+                raise HTTPException(409)
         recording = str(recording_id)
         seed = state.catalog.get(recording)
         if seed is None:
             raise HTTPException(404)
-        ranked = state.artifact.recommend(recording)["items"][:limit]
+        if projection is None:
+            ranked = state.artifact.recommend(recording)["items"][:limit]
+        else:
+            if recording not in projection:
+                raise HTTPException(409)
+            ranked = projection[recording][:limit]
         tracks = state.catalog.get_many([item["recording_mbid"] for item in ranked]) if ranked else {}
         results = []
         for rank, item in enumerate(ranked, 1):
@@ -178,10 +206,17 @@ def create_app(catalog=None, artifact=None, release=None, origins=(), rate_limit
                 results.append(dict(**track, rank=rank, shared_training_listeners=item["shared_training_listeners"],
                     seed_training_listeners=item["seed_training_listeners"],
                     candidate_training_listeners=item["candidate_training_listeners"]))
-        presented = with_availability([seed, *results], state)
+        if projection is None:
+            presented = with_availability([seed, *results], state)
+        else:
+            if len(results) != len(ranked) or any(track["recording_id"] not in projection for track in results):
+                raise HTTPException(409)
+            presented = [dict(track, available_recommendations=len(projection[track["recording_id"]]))
+                         for track in [seed, *results]]
         return dict(seed=presented[0], results=presented[1:], alternatives=[], requested_limit=limit,
             model_result_count=len(ranked), omitted_metadata_count=len(ranked)-len(results),
-            status="no_connections" if not ranked else "ok" if len(results)==limit else "limited", meta=meta(state))
+            status="no_connections" if not ranked else "ok" if len(results)==limit else "limited", meta=meta(state),
+            **({"ranking": ranking} if projection is not None else {}))
 
     return app
 

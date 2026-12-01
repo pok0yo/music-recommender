@@ -19,15 +19,25 @@ export type RelatedTrack = Track & {
   shared_training_listeners: number; seed_training_listeners: number; candidate_training_listeners: number;
 };
 export type CatalogResponse = { results: Track[]; meta: Meta };
+export const rankingModes = {
+  most_similar: 'Most Similar',
+  balanced: 'Balanced',
+  discover: 'Discover',
+} as const;
+export type RankingMode = keyof typeof rankingModes;
+export const defaultRanking = 'most_similar' as const;
+export const isRanking = (value: unknown): value is RankingMode =>
+  typeof value === 'string' && Object.hasOwn(rankingModes, value);
 export type RecommendationResponse = {
   seed: Track; results: RelatedTrack[]; alternatives: Track[];
   status: 'ok' | 'limited' | 'no_connections'; omitted_metadata_count: number;
   model_result_count: number; requested_limit: number; meta: Meta;
+  ranking?: Exclude<RankingMode, 'most_similar'>;
 };
 export type MusicAPI = {
   starters(signal: AbortSignal): Promise<CatalogResponse>;
   search(query: string, signal: AbortSignal): Promise<CatalogResponse>;
-  recommend(id: string, signal: AbortSignal): Promise<RecommendationResponse>;
+  recommend(id: string, signal: AbortSignal, ranking?: RankingMode): Promise<RecommendationResponse>;
 };
 export const uuid = (value: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
 export const artists = (track: Track) => track.artist_credits.map(c => c.name + c.joinphrase).join('');
@@ -59,7 +69,7 @@ export function validCatalog(v: unknown, mode: Meta['data_mode']): v is CatalogR
     && v.results.length <= 32 && v.results.every(validTrack)
     && new Set(v.results.map(t => t.recording_id)).size === v.results.length;
 }
-export function validRecommendations(v: unknown, mode: Meta['data_mode']): v is RecommendationResponse {
+export function validRecommendations(v: unknown, mode: Meta['data_mode'], ranking: RankingMode = defaultRanking): v is RecommendationResponse {
   if (!object(v) || !validMeta(v.meta, mode) || !validTrack(v.seed) || !Array.isArray(v.results)
       || !Array.isArray(v.alternatives) || !v.alternatives.every(validTrack)
       || !integer(v.requested_limit, 1, 10) || !integer(v.model_result_count, 0, v.requested_limit)
@@ -67,12 +77,22 @@ export function validRecommendations(v: unknown, mode: Meta['data_mode']): v is 
       || !['ok', 'limited', 'no_connections'].includes(String(v.status))) return false;
   const seed = v.seed;
   const results = v.results;
+  const experimental = ranking !== defaultRanking;
+  if (v.ranking !== (experimental ? ranking : undefined)) return false;
+  if (experimental && (seed.available_recommendations == null || seed.available_recommendations < results.length
+      || v.omitted_metadata_count !== 0 || v.status !== (results.length === v.requested_limit ? 'ok' : results.length ? 'limited' : 'no_connections')))
+    return false;
   if (!results.every(object) || new Set(results.map(r => r.recording_id)).size !== results.length) return false;
   if (v.status === 'ok' && (results.length !== v.requested_limit || v.omitted_metadata_count !== 0)) return false;
   if (v.status === 'no_connections' && v.model_result_count !== 0) return false;
   return results.every((r, i) => object(r) && integer(r.rank, 1, Number(v.requested_limit)) && (!i || r.rank > (results[i - 1].rank as number))
+    && (!experimental || r.rank === i + 1)
     && r.reason_code === 'shared_listeners' && typeof r.explanation === 'string'
     && integer(r.seed_training_listeners, 5) && integer(r.candidate_training_listeners, 5)
     && integer(r.shared_training_listeners, 3, Math.min(r.seed_training_listeners, r.candidate_training_listeners))
-    && validTrack(r) && r.recording_id !== seed.recording_id);
+    && validTrack(r) && r.recording_id !== seed.recording_id
+    && (!experimental || (r.available_recommendations != null
+      && r.canonical_recording_id !== seed.canonical_recording_id
+      && !results.slice(0, i).some(track => track.canonical_recording_id === r.canonical_recording_id)
+      && (ranking !== 'discover' || r.artist_credits.every(c => !seed.artist_credits.some(s => s.artist_id === c.artist_id))))));
 }

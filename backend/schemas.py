@@ -80,6 +80,10 @@ class RecommendationResponse(BaseModel):
     meta: Meta
 
 
+class RankedRecommendationResponse(RecommendationResponse):
+    ranking: Literal["balanced", "discover"]
+
+
 class ErrorResponse(BaseModel):
     code: str
     message: str

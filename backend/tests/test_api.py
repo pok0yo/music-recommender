@@ -62,6 +62,19 @@ class APITests(unittest.TestCase):
         return TestClient(create_app(self.catalog, self.artifact, deepcopy(RELEASE),
             origins=("http://localhost:3000",), rate_limit=rate_limit))
 
+    def test_explicit_ranking_validation_and_disabled_modes(self):
+        path = f"/v1/recommendations/{SEED}"
+        with self.client() as client:
+            self.assertEqual(client.get(path).json(), client.get(path + "?ranking=most_similar").json())
+            for value in ("balanced", "discover"):
+                response = client.get(path + "?ranking=" + value)
+                self.assertEqual(response.status_code, 409)
+                self.assertEqual(response.json()["code"], "ranking_unavailable")
+            for query in ("ranking=Most+Similar", "ranking=", "ranking=balanced&ranking=discover"):
+                response = client.get(path + "?" + query)
+                self.assertEqual(response.status_code, 422)
+                self.assertEqual(response.json()["code"], "invalid_input")
+
     def test_contract_and_real_demo_label(self):
         with self.client() as client:
             body = client.get(f"/v1/recommendations/{SEED}").json()

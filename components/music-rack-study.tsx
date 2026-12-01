@@ -5,7 +5,7 @@ import {OrbitalHero} from './orbital-hero';
 import {LiquidMetalButton} from './ui/liquid-metal-button';
 import {Problem} from './discovery';
 import {useDiscovery} from '../lib/use-discovery';
-import {artists,recommendationHint,type Meta,type Track} from '../lib/contracts';
+import {artists,defaultRanking,isRanking,rankingModes,recommendationHint,type Meta,type RankingMode,type Track} from '../lib/contracts';
 import type {Scenario} from '../lib/fixtures';
 import type {RackInteraction} from './music-rack-scene';
 import approvedStarters from '../lib/approved-starters.json';
@@ -15,18 +15,21 @@ import {useFeedback} from '../lib/use-feedback';
 import {SceneLoader} from './scene-loader';
 import type {SceneStatus} from './orbital-hero';
 
-export function MusicRackStudy({mode,fixture,developerControls=false}:{mode:Meta['data_mode'];fixture:Scenario;developerControls?:boolean}) {
-  const d=useDiscovery(mode,fixture,approvedStarters.tracks);
+export function MusicRackStudy({mode,fixture,developerControls=false,initialRanking=defaultRanking}:{mode:Meta['data_mode'];fixture:Scenario;developerControls?:boolean;initialRanking?:RankingMode}) {
+  const d=useDiscovery(mode,fixture,approvedStarters.tracks,initialRanking);
   const [sceneStatus,setSceneStatus]=useState<SceneStatus>('loading');
   const [entered,setEntered]=useState(false);
   const contentReady=!!(d.starters||d.starterError)&&!d.pending&&!d.searchBusy;
   const loading=!entered&&(sceneStatus==='loading'||!contentReady);
   useEffect(()=>{if(sceneStatus!=='loading'&&contentReady)setEntered(true);},[sceneStatus,contentReady]);
   const [environment,setEnvironment]=useState(defaultEnvironment);
-  const feedback=useFeedback(mode);
-  const [submitted,setSubmitted]=useState<Track[]>([]);
-  const rawTracks=d.matches?.results??d.recommendations?.results??((d.pending||d.recommendError)&&submitted.length?submitted:d.starters?.results)??[];
+  const feedback=useFeedback(mode,d.ranking);
+  const [submitted,setSubmitted]=useState<{ranking:RankingMode;tracks:Track[]}>();
   const showingRecommendations=!!d.recommendations&&!d.matches&&!d.pending&&!d.searchBusy;
+  const catalogTracks=d.matches?.results??d.starters?.results??[];
+  const browseTracks=d.ranking===defaultRanking?catalogTracks:catalogTracks.map(track=>({...track,available_recommendations:undefined}));
+  const rawTracks=d.matches?browseTracks:showingRecommendations?d.recommendations!.results:
+    (d.pending||d.recommendError)&&submitted?.ranking===d.ranking?submitted.tracks:browseTracks;
   const tracks=showingRecommendations?rawTracks.filter(track=>!feedback.ids.includes(track.recording_id)):rawTracks;
   const feedbackHidden=showingRecommendations?rawTracks.length-tracks.length:0;
   const metadataUnavailable=d.recommendations?.status==='limited'&&!d.recommendations.results.length&&d.recommendations.omitted_metadata_count>0;
@@ -41,7 +44,7 @@ export function MusicRackStudy({mode,fixture,developerControls=false}:{mode:Meta
   const error=d.searchError??d.recommendError??d.starterError;
   const sameSeed=!!active&&active.recording_id===d.selection?.recording_id;
   const preview=(next:number)=>{if(!tracks.length)return;setCandidate(tracks[(next+tracks.length)%tracks.length].recording_id);setInspectSeed(false);setDetails(false);};
-  const discover=()=>{if(!active||active.available_recommendations===0||(d.pending&&sameSeed))return;setSubmitted(tracks);setOperation(value=>value+1);setInspectSeed(false);setDetails(false);void d.choose(active,true,false);};
+  const discover=()=>{if(!active||active.available_recommendations===0||(d.pending&&sameSeed))return;setSubmitted({ranking:d.ranking,tracks});setOperation(value=>value+1);setInspectSeed(false);setDetails(false);void d.choose(active,true,false);};
   const showSeed=()=>{if(d.selection){setInspectSeed(true);heading.current?.focus({preventScroll:true});}else d.searchInput.current?.focus();};
   const reset=()=>{d.clear();d.setQuery('');setCandidate('');setInspectSeed(false);setDetails(false);};
   const rack:RackInteraction={tracks,index,browsing:!d.selection,operation,busy:false,isolated:true,functional:true,seed:d.selection,viewRevision,environment,onSelect:preview,
@@ -49,6 +52,8 @@ export function MusicRackStudy({mode,fixture,developerControls=false}:{mode:Meta
       else if(action==='seed')showSeed();else if(action==='eject')reset();else if(action==='confirm')discover();else preview(action==='next'?index+1:index-1);}};
   const collection=d.searchBusy?'Searching the catalog':d.matches?'Search matches':d.pending?'Finding connections':d.recommendError?'Connections unavailable':d.recommendations?'Recommendations':'Starting songs';
   const retry=()=>{if(d.searchError)void d.search(d.query);else if(d.recommendError)void d.retry();else void d.loadStarters();};
+  const rankingUnavailable=d.ranking!==defaultRanking&&['409','422'].includes(d.recommendError?.code??'');
+  const changeRanking=(next:RankingMode)=>{setSubmitted(undefined);setCandidate('');setInspectSeed(false);setDetails(false);d.changeRanking(next);};
   return <main className="rack-study is-functional" aria-label="Orbital music discovery" data-scene-status={sceneStatus}>
     <div className="rack-startup-content" aria-hidden={loading||undefined} inert={loading}>
     <h1 className="sr-only">Discover music through shared listening</h1>
@@ -67,6 +72,19 @@ export function MusicRackStudy({mode,fixture,developerControls=false}:{mode:Meta
         <input id="rack-search" ref={d.searchInput} type="search" value={d.query} placeholder="Find a song or artist" maxLength={200} onChange={event=>d.setQuery(event.target.value)} aria-describedby="rack-catalog-note" />
         <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></button>
       </form>
+      <div className="rack-ranking">
+        <label htmlFor="rack-ranking">Recommendation mode</label>
+        <select id="rack-ranking" value={d.ranking} aria-describedby="rack-ranking-note" onChange={event=>{
+          if(isRanking(event.target.value))changeRanking(event.target.value);
+        }}>
+          {Object.entries(rankingModes).map(([value,label])=><option key={value} value={value}>{label}</option>)}
+        </select>
+        <div id="rack-ranking-note" role="status">
+          {d.invalidRanking?'Unknown ranking in this link. Showing Most Similar.':
+            rankingUnavailable?<button type="button" onClick={()=>changeRanking(defaultRanking)}>Switch to Most Similar</button>:
+            d.ranking!==defaultRanking?(mode==='demo'?'Illustrative demo ranking.':'Experimental mode. Availability depends on the catalog release.'):null}
+        </div>
+      </div>
       <div className="rack-readout"><p className="rack-eyebrow" role="status">{inspectSeed?'Current starting song':collection}{!inspectSeed&&!d.searchBusy&&!d.pending&&tracks.length?` / ${String(index+1).padStart(2,'0')} of ${tracks.length}${related&&related.rank!==index+1?` · rank ${related.rank}`:''}`:''}<span className="sr-only">{active?`: ${active.title} by ${artists(active)}${recommendationHint(active)?`. ${recommendationHint(active)}`:''}`:''}</span></p>
         <h2 ref={heading} tabIndex={-1} dir="auto">{active?.title??(d.searchBusy?'Searching…':d.matches?'No matching songs':d.recommendations?emptyTitle:'Choose your first song')}</h2>
         {active&&<p className="rack-artist" dir="auto">{artists(active)}</p>}
@@ -82,7 +100,7 @@ export function MusicRackStudy({mode,fixture,developerControls=false}:{mode:Meta
         {d.matches&&<button type="button" onClick={()=>{d.clear();setCandidate('');setInspectSeed(false);}}>Starting songs</button>}</div>
       {related&&!inspectSeed&&showingRecommendations&&<div className="rack-feedback" aria-label="Recommendation feedback"><button type="button" disabled={active?.available_recommendations===0} aria-describedby={recommendationHint(active)?'rack-availability':undefined} onClick={discover}>More like this</button><button type="button" disabled={!feedback.ready} onClick={()=>{feedback.dismiss(active!.recording_id);setCandidate('');setInspectSeed(false);requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));}}>Not for me</button></div>}
       <div className="rack-feedback-status" role="status">{feedback.undoId&&<span>Song hidden on this device. <button type="button" onClick={()=>{const id=feedback.undo();if(id)setCandidate(id);requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));}}>Undo</button></span>}
-        {feedbackHidden>0&&<span>{feedbackHidden} hidden by feedback. Original model ranks are preserved.</span>}
+        {feedbackHidden>0&&<span>{feedbackHidden} hidden by feedback. Recommendation positions are preserved.</span>}
         {!feedback.persistent&&<span>Browser storage is unavailable. Feedback works for this visit.</span>}
         {feedback.ids.length>0&&<button type="button" onClick={feedback.reset}>Reset feedback</button>}</div>
       <div id="rack-details" className="rack-details" hidden={!details}><h3>{related?'Why this song?':'How discovery works'}</h3>

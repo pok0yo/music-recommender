@@ -1,5 +1,5 @@
 import { APIError } from './api';
-import { type Meta, type MusicAPI, type Track, type RecommendationResponse, artists } from './contracts';
+import { type Meta, type MusicAPI, type Track, type RecommendationResponse, type RankingMode, artists, defaultRanking } from './contracts';
 
 export const scenarios = {
   entry: 'Starting point', search: 'Search matches', 'no-match': 'No search match', loading: 'Recommendations loading',
@@ -34,13 +34,28 @@ function delay(signal: AbortSignal, milliseconds: number): Promise<void> {
 }
 export function demonstrationAPI(scenario: Scenario, starterCatalog?: Track[]): MusicAPI {
   const catalog=starterCatalog??demoTracks;
+  function preview(seed: Track, ranking: RankingMode) {
+    const seen = new Set([seed.canonical_recording_id]);
+    const seedArtists = new Set(seed.artist_credits.map(credit => credit.artist_id));
+    const caps = new Map<string, number>();
+    return catalog.filter(track => {
+      const artist = track.artist_credits[0]?.artist_id;
+      if (!artist || seen.has(track.canonical_recording_id)) return false;
+      if (ranking === 'discover' && (!seedArtists.size || track.artist_credits.some(credit => seedArtists.has(credit.artist_id)))) return false;
+      const count = caps.get(artist) || 0;
+      if (ranking === 'balanced' && count >= 3) return false;
+      caps.set(artist, count + 1);
+      seen.add(track.canonical_recording_id);
+      return true;
+    }).slice(0, scenario === 'zero' ? 0 : scenario === 'one' ? 1 : 10);
+  }
   return {
     async starters(signal) { await delay(signal, 100); return { results: starterCatalog??demoTracks.slice(0, 4), meta: demoMeta }; },
     async search(query, signal) {
       await delay(signal, 180);
       return { results: scenario === 'no-match' ? [] : catalog.filter(t => (t.title + artists(t)).toLocaleLowerCase().includes(query.toLocaleLowerCase())).slice(0, 10), meta: demoMeta };
     },
-    async recommend(id, signal) {
+    async recommend(id, signal, ranking = defaultRanking) {
       await delay(signal, scenario === 'loading' ? 86_400_000 : 200);
       const failures: Partial<Record<Scenario, [string, string]>> = {
         error: ['500', 'We could not load recommendations. Your starting song is saved; please try again.'],
@@ -52,6 +67,15 @@ export function demonstrationAPI(scenario: Scenario, starterCatalog?: Track[]): 
       if (failures[scenario]) throw new APIError(...failures[scenario]!, scenario === 'rate-limit' ? 2 : undefined);
       const seed = catalog.find(t => t.recording_id === id);
       if (!seed) throw new APIError('404', 'This song is outside the supported catalog. Choose another starting point.');
+      if (ranking !== defaultRanking) {
+        const withCount = (track: Track) => ({ ...track, available_recommendations: preview(track, ranking).length });
+        const results = preview(seed, ranking).map((track, i) => ({ ...withCount(track), rank: i + 1,
+          reason_code: 'shared_listeners' as const, explanation: 'Illustrative connection for this demo.',
+          shared_training_listeners: 8, seed_training_listeners: 24, candidate_training_listeners: 18 + i }));
+        return { seed: withCount(seed), results, alternatives: [], requested_limit: 10,
+          model_result_count: results.length, omitted_metadata_count: 0, ranking,
+          status: results.length === 10 ? 'ok' : results.length ? 'limited' : 'no_connections', meta: demoMeta };
+      }
       let results = catalog.filter(t => t.recording_id !== id).slice(0, scenario === 'zero' ? 0 : scenario === 'one' ? 1 : 10)
         .map((track, i) => ({ ...track, rank: i + 1, reason_code: 'shared_listeners' as const,
           explanation: 'Connected through shared listening in this dataset.',

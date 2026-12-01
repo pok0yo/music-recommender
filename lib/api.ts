@@ -1,4 +1,4 @@
-import { type MusicAPI, validCatalog, validRecommendations } from './contracts';
+import { defaultRanking, type MusicAPI, validCatalog, validRecommendations } from './contracts';
 
 export class APIError extends Error {
   constructor(public code: string, message: string, public retryAfter?: number) { super(message); }
@@ -19,6 +19,7 @@ export function realAPI(base = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.
         const wait = Number(response.headers.get('Retry-After') || (response.status === 429 ? '60' : '0'));
         const messages: Record<number, string> = {
           404: 'This song is outside the supported catalog. Choose another starting point.',
+          409: 'This recommendation mode is unavailable. Switch to Most Similar.',
           422: 'This request is not valid. Check the song or search again.',
           429: 'Too many requests. Wait a little, then try again.',
           503: 'The music catalog is temporarily unavailable. Please try again.',
@@ -66,9 +67,17 @@ export function realAPI(base = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.
       if (!validCatalog(result, 'real') || result.results.length > 10) throw new APIError('invalid_data', 'The search returned unexpected data. Please try again.');
       return result;
     },
-    async recommend(id, signal) {
-      const result = await request('/v1/recommendations/' + encodeURIComponent(id), signal);
-      if (!validRecommendations(result, 'real') || result.seed.recording_id !== id) throw new APIError('invalid_data', 'The recommendations returned unexpected data. Please try again.');
+    async recommend(id, signal, ranking = defaultRanking) {
+      const query = ranking === defaultRanking ? '' : '?' + new URLSearchParams({ ranking });
+      let result: unknown;
+      try {
+        result = await request('/v1/recommendations/' + encodeURIComponent(id) + query, signal);
+      } catch (error) {
+        if (query && error instanceof APIError && error.code === '422')
+          throw new APIError('422', 'The catalog rejected this mode request. Switch to Most Similar or choose another song.');
+        throw error;
+      }
+      if (!validRecommendations(result, 'real', ranking) || result.seed.recording_id !== id) throw new APIError('invalid_data', 'The recommendations returned unexpected data. Please try again.');
       return result;
     },
   };
