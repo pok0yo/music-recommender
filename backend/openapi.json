@@ -70,6 +70,43 @@
         "title": "ErrorResponse",
         "type": "object"
       },
+      "ListeningLink": {
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "enum": [
+              "spotify",
+              "apple_music",
+              "youtube_music"
+            ],
+            "title": "Provider",
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 2048,
+            "title": "Url",
+            "type": "string"
+          },
+          "verification": {
+            "const": "recording_relationship_and_destination",
+            "title": "Verification",
+            "type": "string"
+          },
+          "verified_at": {
+            "format": "date-time",
+            "title": "Verified At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "provider",
+          "url",
+          "verified_at",
+          "verification"
+        ],
+        "title": "ListeningLink",
+        "type": "object"
+      },
       "Meta": {
         "properties": {
           "artifact_schema_version": {
@@ -112,6 +149,77 @@
           "data_mode"
         ],
         "title": "Meta",
+        "type": "object"
+      },
+      "RankedRecommendationResponse": {
+        "properties": {
+          "alternatives": {
+            "items": {
+              "$ref": "#/components/schemas/Track"
+            },
+            "title": "Alternatives",
+            "type": "array"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/Meta"
+          },
+          "model_result_count": {
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Model Result Count",
+            "type": "integer"
+          },
+          "omitted_metadata_count": {
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Omitted Metadata Count",
+            "type": "integer"
+          },
+          "ranking": {
+            "enum": [
+              "balanced",
+              "discover"
+            ],
+            "title": "Ranking",
+            "type": "string"
+          },
+          "requested_limit": {
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Requested Limit",
+            "type": "integer"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/RelatedTrack"
+            },
+            "title": "Results",
+            "type": "array"
+          },
+          "seed": {
+            "$ref": "#/components/schemas/Track"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "limited",
+              "no_connections"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "seed",
+          "results",
+          "status",
+          "omitted_metadata_count",
+          "model_result_count",
+          "requested_limit",
+          "meta",
+          "ranking"
+        ],
+        "title": "RankedRecommendationResponse",
         "type": "object"
       },
       "RecommendationResponse": {
@@ -187,6 +295,19 @@
             "title": "Artist Credits",
             "type": "array"
           },
+          "available_recommendations": {
+            "anyOf": [
+              {
+                "maximum": 10.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available Recommendations"
+          },
           "candidate_training_listeners": {
             "minimum": 5.0,
             "title": "Candidate Training Listeners",
@@ -216,6 +337,14 @@
           "external_link": {
             "title": "External Link",
             "type": "null"
+          },
+          "listening_links": {
+            "items": {
+              "$ref": "#/components/schemas/ListeningLink"
+            },
+            "maxItems": 3,
+            "title": "Listening Links",
+            "type": "array"
           },
           "rank": {
             "maximum": 10.0,
@@ -275,6 +404,19 @@
             "title": "Artist Credits",
             "type": "array"
           },
+          "available_recommendations": {
+            "anyOf": [
+              {
+                "maximum": 10.0,
+                "minimum": 0.0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Available Recommendations"
+          },
           "canonical_recording_id": {
             "format": "uuid",
             "title": "Canonical Recording Id",
@@ -294,6 +436,14 @@
           "external_link": {
             "title": "External Link",
             "type": "null"
+          },
+          "listening_links": {
+            "items": {
+              "$ref": "#/components/schemas/ListeningLink"
+            },
+            "maxItems": 3,
+            "title": "Listening Links",
+            "type": "array"
           },
           "recording_id": {
             "format": "uuid",
@@ -602,6 +752,23 @@
               "title": "Limit",
               "type": "integer"
             }
+          },
+          {
+            "description": "Most Similar preserves legacy ranking. Other modes require an approved artifact.",
+            "in": "query",
+            "name": "ranking",
+            "required": false,
+            "schema": {
+              "default": "most_similar",
+              "description": "Most Similar preserves legacy ranking. Other modes require an approved artifact.",
+              "enum": [
+                "most_similar",
+                "balanced",
+                "discover"
+              ],
+              "title": "Ranking",
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -609,7 +776,15 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RecommendationResponse"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/RecommendationResponse"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RankedRecommendationResponse"
+                    }
+                  ],
+                  "title": "Response Recommend V1 Recommendations  Recording Id  Get"
                 }
               }
             },
@@ -624,6 +799,16 @@
               }
             },
             "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The requested ranking is disabled or its candidates are unavailable."
           },
           "422": {
             "content": {

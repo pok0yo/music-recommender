@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01",
+  "phase4_commit": "50f1d40a14de82475dc85543dc0bc9a3166d7f0c",
+  "phase4_protocol_sha256": "29fd6015bdc87c8915785c865bfdfd5106fdd51ad7b26155532e516670300db2",
+  "phase4_results_sha256": "fb08c2812cc70157efb6a1d9617952b46aa86d621a943cd0167fa6c5b0ba32f9",
+  "phase2_results_sha256": "eea4dd2bc0e1dd61318f6831514e94460a21aeea3835eff453fe55026d1553b2",
+  "code_pins": {
+    "ml/evaluate_release.py": "bf29632f88992c36e99cedb42fa611cb52a491b8a21f56e349549b9112001e22",
+    "ml/mmr.py": "2733951d22dbd44491638b7760343ed73a159f5265540f1633c64c6140bcf4c8",
+    "ml/evaluate_mmr.py": "d426cb420825cc802a485faf0658a781332e54c7e6b0703e6680f2845465f488",
+    "ml/evaluate_artist_candidates.py": "3299ffaa84a14e4f7fb10893ca9689f26fb29fe6753c00ba9c9af72ff3ed91cd"
+  },
+  "inherited_pins": "Phase 4 protocol SHA above binds catalog, model, training, validation, candidate export, sample and bootstrap.",
+  "release_evaluation_candidate": "v3_constrained/100/uncapped/1",
+  "controls": ["legacy", "expanded", "cap_primary_3", "strict_exclusion"],
+  "descriptive_mmr": [[100, "uncapped", 0.95], [100, "artist_overlap_penalty", 0.65], [40, "artist_overlap_penalty", 0.45]],
+  "holdout": {
+    "start_utc": "2026-09-26T00:00:00Z",
+    "end_utc_exclusive": "2026-10-15T00:00:00Z",
+    "listener_policy": "Original cohort-v2 listener eligibility, one query per listener, first event in window anchors the seed; later distinct events within 7 days and before window end are targets. Ties use ascending recording UUID. Known verified aliases resolve by canonical key; no guessed aliases. Out-of-V3 seeds and queries with no full-model eligible target are excluded and counted. Targets outside V3 stay eligible when present in the frozen model.",
+    "min_scorable_v3_queries": 500,
+    "min_distinct_v3_seeds": 100,
+    "commitment": "Externally attested, pre-analysis SHA-256 of private query file and binding to this exact Phase 5 protocol SHA. The steward attests untouched outcomes, original cohort-v2 filtering, completeness, and independent extraction. Local verification cannot establish those claims by itself."
+  },
+  "ranking": "Compacted display order at K=10; full frozen model-eligible target sets; up to one query per listener per split; listener-query paired percentile bootstrap with the Phase 4 seed and replicates.",
+  "novelty": "Mean negative log2 of distinct train listeners for returned item divided by eligible training listener population, weighted by returned slot.",
+  "credit_metrics": "Same and cross only when both credit sets are known; classify overlaps across all credits. Return unknown separately. Primary distinct IDs per known primary slot; all-credit distinct IDs per known credit occurrence, summing list-level numerators and denominators.",
+  "discover_gate": "At most 5% relative compacted NDCG@10 loss against legacy on independent holdout, at least 90% of stratified seeds with five post-policy verifiable cross-artist candidates, at most +5 percentage points short lists and zero known overlaps or unverifiable returned slots.",
+  "resources": {"max_candidate_bytes": 20000000, "max_prepared_selector_p95_ms": 2, "max_endpoint_p95_delta_ms": 25, "max_endpoint_p95_relative_increase": 0.25, "http_limit": 10, "http_warmup_per_policy": 20, "http_recorded_per_policy": 240}
+}
