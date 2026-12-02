@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02",
+  "parent": "8628485a37b5d9d7dfef37eb6bc7758ea0896b44",
+  "pins": {
+    "benchmarks/recommendation_phase4/protocol.json": "29fd6015bdc87c8915785c865bfdfd5106fdd51ad7b26155532e516670300db2",
+    "benchmarks/recommendation_phase5/protocol.json": "84529db66eba15f8f5561a9b268fc40ff6db94b9de31cf010baeaa8f538bc905",
+    "benchmarks/recommendation_phase5/results.json": "ee55b9f26d95fb6e6f4d685c19498c23997309fb6b8a2aa3b6a5a2c188dd0320",
+    "data/processed/catalog-gap-repair-v3/recordings.json": "cef0db1bf3505a7e7df06d9284765ec5c589de37f2c41ddad5afd0f687412598",
+    "ml/evaluate_release.py": "bf29632f88992c36e99cedb42fa611cb52a491b8a21f56e349549b9112001e22"
+  },
+  "pool": "Exact checksummed V3 depth 100 from Phase 4. Frozen Stage 7 order, UUID identity and canonical dedup via Phase 2 selector. No release links verified in the projected V3 rows.",
+  "features": {
+    "artist": "Mean of primary UUID equality and Jaccard over distinct ordered credit UUIDs. Unknown for missing credit sets.",
+    "title": "Dice on sets of NFKC casefolded Unicode alphanumeric title tokens. Unknown for empty token sets. Lexical affinity only, never identity reconciliation.",
+    "metadata": "Mean of available artist and title components. Unknown if neither component is available.",
+    "popularity": "Distinct training listeners for the candidate. Control only."
+  },
+  "calibration": "Per-seed midrank percentiles on observed values only. Unknown soft score takes the same candidate's calibrated collaborative score. Whole-pool missing signal returns the exact collaborative prefix, even at weight 1. Ties use original score then model MBID.",
+  "grid": {"artist":[0.1,0.25,1.0],"title":[0.1,0.25,1.0],"metadata":[0.1,0.25,1.0],"popularity":[0.1,0.25,1.0]},
+  "evaluation": "Phase 5 full-model targets, compacted K=10, identical V3 census, 910 validation queries, 240 stratified seeds, cohorts, paired bootstrap, diversity and train-only novelty. Phase 4 MMR evidence remains descriptive and qualification is unchanged.",
+  "gates": "Phase 5 Balanced gates, <=2 ms selector p95, <=20 MB candidate export, exact whole-pool fallback, and Pareto no-regression vs expansion on NDCG, both discovery shares and short-list rate, with at least .001 NDCG or 1 percentage point discovery gain. Final independent holdout and matched HTTP/PostgreSQL required before proposing serving."
+}
