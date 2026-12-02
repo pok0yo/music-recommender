@@ -19,6 +19,28 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def verify_policy_evidence(key, policy, frozen, seeds):
+    census = policy["census"]
+    validation = policy["validation"]
+    require(census["seeds"] == seeds, f"{key} ranking census incomplete")
+    require(set(policy["cohorts"]) == set(frozen["cohorts"]) and all(
+        row["queries"] == frozen["cohorts"][name]["queries"]
+        for name, row in policy["cohorts"].items()
+    ), f"{key} cohort denominators differ")
+    require(set(validation["metrics"]) == set(frozen["validation"]["metrics"])
+            and set(validation["paired"]) == set(frozen["validation"]["paired"])
+            and all(set(intervals) == set(validation["metrics"])
+                    and all(set(row) == {"delta", "low", "high"} and row["low"] <= row["high"]
+                            for row in intervals.values())
+                    for intervals in validation["paired"].values()),
+            f"{key} paired metrics incomplete")
+    require(set(validation["cross_relevance"]) == set(frozen["validation"]["cross_relevance"]),
+            f"{key} cross-artist relevance incomplete")
+    require([row["display_position"] for row in policy["display_positions"]] == list(range(1, 11)),
+            f"{key} display diagnostics incomplete")
+    return timings(policy["selector_ms"], seeds)
+
+
 def verify_replay(replay, protocol, audit, reference):
     expect = reference["evidence"]["validation"]
     require(replay["protocol_sha256"] == audit["protocol_sha256"], "Phase 6 protocol differs")
@@ -31,6 +53,15 @@ def verify_replay(replay, protocol, audit, reference):
     controls = {"legacy", "expanded", "strict_exclusion"}
     require(set(replay["policies"]) == plans | controls, "Frozen policy grid differs")
     require(replay["fallback_checks"] == len(plans) * seeds, "Fallback census incomplete")
+    size = replay["candidate_bytes"]
+    require(type(size) is int and size > 0, "Candidate byte count missing or invalid")
+    require(type(replay["peak_process_bytes"]) is int and replay["peak_process_bytes"] > 0,
+            "Peak process memory missing or invalid")
+    coverage = replay["feature_coverage"]
+    require(type(coverage["candidate_pairs"]) is int and coverage["candidate_pairs"] > 0
+            and all(0 <= coverage[f"{signal}_positive"] <= coverage[f"{signal}_known"]
+                    <= coverage["candidate_pairs"] for signal in protocol["grid"]),
+            "Feature coverage counters differ")
     for key in sorted(controls):
         actual, frozen = replay["policies"][key], expect["policies"][key]
         for field in ("census", "validation", "cohorts"):
@@ -41,9 +72,13 @@ def verify_replay(replay, protocol, audit, reference):
     }
     qualified = set()
     for key in sorted(plans):
-        checks = replay["policies"][key]["gates"]
+        policy = replay["policies"][key]
+        checks = policy["gates"]
         require(set(checks) == gates and all(type(x) is bool for x in checks.values()),
                 f"{key} gate results incomplete")
+        selector = verify_policy_evidence(key, policy, expect["policies"]["legacy"], seeds)
+        require(checks["resources"] == (selector <= 2 and size <= 20_000_000),
+                f"{key} resource gate disagrees with measurements")
         if all(checks.values()):
             qualified.add(key)
     require(set(replay["qualified"]) == qualified, "Qualification disagrees with gates")

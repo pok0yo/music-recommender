@@ -44,18 +44,37 @@ class ReleaseFollowupTests(unittest.TestCase):
         gates = dict(cross_gain=False, diversity_gain=False, validation_ndcg=True,
                      sample_cross_supply=True, short_lists=True, meaningful_vs_expansion=False,
                      fallback=True, resources=True)
-        plans = {f"{k}/{w:g}": {"gates": dict(gates)} for k, weights in protocol["grid"].items() for w in weights}
         seeds = audit["audit"]["rows"]
+        plans = {}
+        for name, weights in protocol["grid"].items():
+            for weight in weights:
+                row = deepcopy(controls["expanded"])
+                row.update(gates=dict(gates), selector_ms=dict(n=seeds, median_ms=.1, p95_ms=.2, max_ms=.3),
+                           display_positions=[{"display_position": i} for i in range(1, 11)])
+                plans[f"{name}/{weight:g}"] = row
+        coverage = {"candidate_pairs": seeds}
+        for name in protocol["grid"]:
+            coverage[f"{name}_known"] = seeds
+            coverage[f"{name}_positive"] = 1
         replay = dict(protocol_sha256=audit["protocol_sha256"],
                       code_sha256=audit["dependencies"]["ml/evaluate_metadata.py"],
                       source=audit["audit"], queries=frozen["scorable"], legacy_parity_cases=2 * seeds,
                       fallback_checks=len(plans) * seeds, qualified=[], phase4_qualification=[],
+                      candidate_bytes=self.size, peak_process_bytes=100, feature_coverage=coverage,
                       policies=controls | plans)
         self.assertTrue(verify_replay(replay, protocol, audit, reference)["control_parity"])
         replay["policies"]["expanded"]["census"]["short"] += 1
         with self.assertRaisesRegex(ValueError, "expanded census"):
             verify_replay(replay, protocol, audit, reference)
         replay["policies"]["expanded"]["census"]["short"] -= 1
-        del replay["policies"]["artist/0.1"]["gates"]["resources"]
+        policy = replay["policies"]["artist/0.1"]
+        intervals = policy["validation"]["paired"].pop("expanded")
+        with self.assertRaisesRegex(ValueError, "paired metrics incomplete"):
+            verify_replay(replay, protocol, audit, reference)
+        policy["validation"]["paired"]["expanded"] = intervals
+        policy["selector_ms"].update(p95_ms=3, max_ms=4)
+        with self.assertRaisesRegex(ValueError, "resource gate disagrees"):
+            verify_replay(replay, protocol, audit, reference)
+        del policy["gates"]["resources"]
         with self.assertRaisesRegex(ValueError, "gate results incomplete"):
             verify_replay(replay, protocol, audit, reference)
