@@ -1,0 +1,61 @@
+{
+  "status": "postgresql_unverified",
+  "postgresql": null,
+  "method": "TCP loopback with verified in-memory V3 snapshot",
+  "current_profiler_sha256": "c8035712dc3d662813b4410b5c57c77a224a42ef75a4596353a38f1a2c6ffb32",
+  "snapshot": {
+    "legacy": {
+      "policy": "legacy",
+      "storage": "verified_snapshot",
+      "protocol_sha256": "84529db66eba15f8f5561a9b268fc40ff6db94b9de31cf010baeaa8f538bc905",
+      "catalog": {
+        "catalog_version": "catalog-v3-0d44b0620107fe42678732b45397b8514be01ca0f9ed3829f468ca68afdf2b0b",
+        "content_sha256": "0d44b0620107fe42678732b45397b8514be01ca0f9ed3829f468ca68afdf2b0b",
+        "recording_count": 5474,
+        "model_manifest_sha256": "ac341968aef80dc9f5eb9459eea5e5ba119e9112c9b2dc38026dda00bc92f122",
+        "data_mode": "real"
+      },
+      "cold_model_load_ms": 5768.6907,
+      "cold_candidate_preparation_ms": null,
+      "first_http_ms": 88.8407,
+      "candidate_bytes": 0,
+      "prepared_selector_ms": null,
+      "warm_http_ms": {
+        "n": 240,
+        "median_ms": 4.7259,
+        "p95_ms": 5.845395,
+        "max_ms": 70.9073
+      },
+      "peak_process_bytes": 224796672
+    },
+    "expanded": {
+      "policy": "expanded",
+      "storage": "verified_snapshot",
+      "protocol_sha256": "84529db66eba15f8f5561a9b268fc40ff6db94b9de31cf010baeaa8f538bc905",
+      "catalog": {
+        "catalog_version": "catalog-v3-0d44b0620107fe42678732b45397b8514be01ca0f9ed3829f468ca68afdf2b0b",
+        "content_sha256": "0d44b0620107fe42678732b45397b8514be01ca0f9ed3829f468ca68afdf2b0b",
+        "recording_count": 5474,
+        "model_manifest_sha256": "ac341968aef80dc9f5eb9459eea5e5ba119e9112c9b2dc38026dda00bc92f122",
+        "data_mode": "real"
+      },
+      "cold_model_load_ms": 6089.5988,
+      "cold_candidate_preparation_ms": 2617.503,
+      "first_http_ms": 82.915,
+      "candidate_bytes": 10972562,
+      "prepared_selector_ms": {
+        "n": 5474,
+        "median_ms": 0.0289,
+        "p95_ms": 0.07073499999999995,
+        "max_ms": 0.4514
+      },
+      "warm_http_ms": {
+        "n": 240,
+        "median_ms": 3.7345,
+        "p95_ms": 4.916539999999998,
+        "max_ms": 6.3366
+      },
+      "peak_process_bytes": 260403200
+    }
+  }
+}
